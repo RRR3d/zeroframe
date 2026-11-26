@@ -584,6 +584,7 @@ asi: &quot;BUG IN CLIENT OF LIBMALLOC: pointer being freed was not valid&quot;</
 <p>The next device was an iPhone 16 Pro, followed by a friend's iPhone 14 Pro Max as the delivery rig. Both ran stock iOS 26.6.1 (23G83). For WhatsApp delivery I used a custom sender and payload server because I controlled both ends of the test.</p>
 <p>The first weapon was <code>v3_pps_small.mp4</code>, the single-SPS PPS-path geometry. I chose that shape partly because the server-side download-kill reacted to the multi-SPS hvcC form, while the PPS path passed every channel I tested. On the afternoon of 2026-09-01 it killed <code>videocodecd</code> one second after delivery, hands-off.</p>
 <p>Then the failure became more interesting than the initial kill. Five videocodecd corpses followed, with a JetsamEvent and a <code>mediaplaybackd</code> cascade. The system preview generator, <code>assetimagegenerator</code>, retried image generation. Each retry opened a decode session, and each session died the same way. One message had produced a sustained media-stack DoS. The armed message also re-ignited when the chat was re-rendered, producing another corpse 27 minutes after I thought the round had wound down.</p>
+<p>The same kill works on MTE hardware. The demo video below was recorded on an iPhone 17 Pro Max, an MTE device, and both videocodecd and mediaplaybackd die there exactly the same way. MTE catches the out-of-bounds access and turns a silent write into a fault, but the fault still kills the daemon, and the cascade still takes the whole media stack down.</p>
 <p>WhatsApp itself survived every time because the decode was out-of-process over XPC through <code>dssxpc</code>/figXPC. That receipt killed the old assumption that this plugin path ran in-process on iOS.</p>
 <p>I measured the click model channel by channel:</p>
 <ul><li><strong>Video was zero-click</strong> when it auto-downloaded from a saved contact and the receipt-time preview pipeline decoded it.</li><li><strong>Document delivery was one-click</strong>: a 3-minute-43-second silent window, then a crash about 13 seconds after the tap.</li><li><strong>Zip delivery was two-click.</strong></li><li>Download was not decode. A backgrounded chat only downloaded. Opening after boot rendered the backlog. Roughly 70 identical files tripped a render throttle, and fresh hashes restored rendering.</li></ul>
@@ -596,7 +597,7 @@ asi: &quot;BUG IN CLIENT OF LIBMALLOC: pointer being freed was not valid&quot;</
     <source src="insta-kill-daemon.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-  <figcaption>Instagram on the same phone, after the WhatsApp weapon fires. Reels never decode: the system decode daemon is dead, and the playback daemon died in the cascade and does not respawn without a reboot.</figcaption>
+  <figcaption>Instagram on the same phone, after the WhatsApp weapon fires. Reels never decode: videocodecd and mediaplaybackd are both dead. Recorded on an iPhone 17 Pro Max, an MTE device. The kill works anyway, and nothing comes back without a reboot.</figcaption>
 </figure>
 
 <h3 id="5-1-ten-ways-the-same-file-family-died">5.1 Ten ways the same file family died</h3>

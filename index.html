@@ -246,13 +246,13 @@ td { font-weight: 300; }
 <p>The bug itself is almost embarrassing. The parser reads your video's configuration in two passes. One pass counts, the other copies. They don't do the same math. A file says 257 entries, the parser truncates that to 1, allocates room for one, then copies all 257. The overflow is fully controlled, byte for byte, and it fires at thumbnail time. Before the first frame is ever decoded. Hence the name: zero clicks, and it never even played.</p>
 <p>And because this is the system decoder, the app doesn't matter. WhatsApp, Safari, AirDrop, QuickLook. They all hand files to the same parser. That's what makes this thing big.</p>
 <p>My favorite proof of that: I send the weapon on WhatsApp, then open Instagram. Reels spin forever. They never decode.</p>
-<p>Nothing touched Instagram. The message went to WhatsApp. But reels decode through the same system daemon I just killed, and it doesn't come back on its own. It crash-loops, the playback daemon dies in the cascade, and that one never respawns without a reboot. Every app on the phone that plays video is now broken. Video below.</p>
+<p>Nothing touched Instagram. The message went to WhatsApp. But reels decode through the same system daemon I just killed, and it doesn't come back on its own. It crash-loops, the playback daemon dies in the cascade, and that one never respawns without a reboot. Every app on the phone that plays video is now broken. That demo runs on an iPhone 17 Pro Max, an MTE device. Apple's newest hardware memory protection, and the kill works anyway. Video below.</p>
 <figure class="video-figure">
   <video controls playsinline preload="metadata" poster="poster.jpg">
     <source src="insta-kill-daemon.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-  <figcaption>Instagram on the same phone, after the WhatsApp weapon fires. Reels never decode: the system decode daemon is dead, and the playback daemon died in the cascade and does not respawn without a reboot.</figcaption>
+  <figcaption>Instagram on the same phone, after the WhatsApp weapon fires. Reels never decode: videocodecd and mediaplaybackd are both dead. Recorded on an iPhone 17 Pro Max, an MTE device. The kill works anyway, and nothing comes back without a reboot.</figcaption>
 </figure>
 
 <p>On a Mac without MTE hardware I pushed it further and got a real arbitrary write: chosen bytes, chosen address inside the allocator's arena, delivered by decoding two ordinary video files. No debugger anywhere in the chain. The allocator's own teardown does the write for you, which is the part I still find funny.</p>
