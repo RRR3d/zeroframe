@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroFrame: It Never Even Played</title>
+<meta name="description" content="A 0-click exploit in Apple's HEVC decoder. One WhatsApp message, no tap, and the system decode daemon is dead.">
+<meta property="og:title" content="ZeroFrame: It Never Even Played">
+<meta property="og:description" content="A 0-click exploit in Apple's HEVC decoder. One WhatsApp message, no tap, and the system decode daemon is dead.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rrr3d.github.io/zeroframe/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Google+Sans+Mono:ital,wght@0,1..1000;1,1..1000&display=swap");
+/* Layout and typography mirrored from projectzero.google's public white theme. */
+:root {
+  --ff-gsf: "Google Sans Flex", serif;
+  --ff-gst: "Google Sans Text", Arial, sans-serif;
+  --ff-gsm: "Google Sans Mono", monospace;
+  --u: 0.625rem;
+  --linewidth: 2px;
+  --f-12: 0.75rem;
+  --f-14: 0.875rem;
+  --f-16: 1rem;
+  --f-20: 1.25rem;
+  --f-24: 1.5rem;
+  --f-32: 2rem;
+  --f-48: 3rem;
+  --f-64: 4rem;
+  --f-logo: var(--f-64);
+  --black: #202323;
+  --fg: #000;
+  --bg: #fff;
+  --ac: #e9532f;
+  --lc: #173f8e;
+  --lh: #0000ff;
+  --soft: #f8f9fa;
+  --border: #dadce0;
+  --muted: #5f6368;
+  --blue-soft: #e8f0fe;
+  --overflow: #b3261e;
+  --overflow-soft: #fce8e6;
+  --good: #137333;
+  color-scheme: light;
+}
+@media(min-width: 800px) { :root { --f-logo: 6rem; } }
+@media(min-width: 1044px) { :root { --f-logo: 8rem; } }
+* { box-sizing: border-box; }
+*:focus { outline: calc(2 * var(--linewidth)) solid var(--ac); }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: calc(2 * var(--u));
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-gst);
+  font-size: var(--f-16);
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media(min-width: 800px) { body { padding: calc(4 * var(--u)); } }
+a { color: var(--lc); text-decoration: underline; }
+a:hover { color: var(--lh); }
+.page-header { position: relative; margin-bottom: calc(3 * var(--u)); }
+.logo { font-size: var(--f-logo); font-weight: 700; line-height: .6em; text-align: center; }
+.logo a { color: rgba(0,0,0,0); -webkit-text-stroke: var(--linewidth) var(--fg); letter-spacing: -.05em; text-decoration: none; }
+.logo a:hover { color: var(--fg); }
+.lifted { border: none; height: var(--linewidth); background: var(--fg); position: relative; top: calc(-.14 * var(--f-logo)); }
+.site-nav { font-size: var(--f-16); }
+.site-nav ul { list-style: none; padding: 0; margin: 0; }
+.site-nav a { font-family: var(--ff-gsf); font-weight: 300; text-transform: lowercase; text-decoration: none; color: var(--fg); }
+.site-nav a:hover { text-decoration: underline; }
+.navlink-text { display: inline-block; padding: 0 var(--u); }
+@media(min-width: 800px) {
+  .logo { text-align: left; }
+  .site-nav { text-align: right; margin-top: calc(2 * var(--u)); }
+  .site-nav li { display: inline-block; margin-left: 2em; }
+  .site-nav a { padding: .25em; }
+}
+@media(max-width: 799px) {
+  .lifted { display: none; }
+  .site-nav { margin-top: 2rem; }
+  .site-nav li { margin: .5em 1.5em .5em 0; display: inline-block; }
+}
+.grid { display: initial; }
+@media(min-width: 480px) {
+  .grid { display: grid; grid-template-columns: repeat(8, 1fr); grid-auto-rows: min-content; grid-gap: var(--u) calc(2 * var(--u)); }
+}
+article .post-header { margin: calc(4 * var(--u)) 0; }
+.post-title, .post-meta { grid-column: 1/9; }
+.post-title { font-family: var(--ff-gst); font-size: var(--f-32); font-weight: 700; line-height: 1em; letter-spacing: -.025em; margin: 0; }
+.post-meta { margin-top: 20px; }
+.post-date { font-family: var(--ff-gsm); font-size: var(--f-12); font-weight: 300; line-height: 1em; letter-spacing: .025em; text-decoration: none; color: var(--fg); display: inline-block; outline: 1px solid var(--fg); padding: .5em; margin-right: .5rem; text-transform: uppercase; }
+.post-date:hover { background: var(--fg); color: var(--bg); }
+.post-author { font-family: var(--ff-gsf); font-size: var(--f-16); font-weight: 300; line-height: 1.5rem; letter-spacing: .05em; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px; font-size: var(--f-14); }
+.post-content, .post-header { display: inherit; grid-template-columns: subgrid; grid-auto-rows: min-content; grid-gap: inherit; grid-column: 1/9; }
+.post-content > *, .post-header > * { grid-column: 1/9; }
+.post-content { line-height: 1.75em; }
+.post-content p { font-weight: 300; margin: .25em 0 1em; overflow-wrap: break-word; }
+.post-content h2, .post-content h3, .post-content h4 { line-height: 1.2; margin-bottom: var(--u); }
+.post-content h2 { margin-top: .5em; font-size: var(--f-32); font-weight: 800; }
+.post-content h3 { font-size: var(--f-32); font-weight: 400; }
+.post-content h4 { font-size: var(--f-20); font-weight: 800; }
+.post-content ol, .post-content ul { padding-left: calc(3 * var(--u)); }
+.post-content ol li, .post-content ul li { margin: .5em 0; }
+.subtitle { font-size: var(--f-20); line-height: 1.5; }
+.research-meta { margin: 28px 0 36px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.meta-row { display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 18px; padding-block: 6px; font-size: var(--f-14); }
+.meta-label { color: var(--muted); }
+code { font-family: var(--ff-gsm); color: var(--ac); font-weight: normal; overflow-wrap: anywhere; }
+.code-wrap { overflow-x: auto; }
+pre { white-space: pre-wrap; padding: 1em; border-radius: 1rem; margin: var(--u) 0; background: #000; color: #fff; line-height: 1.2em; font-size: var(--f-14); font-weight: 300; min-width: 0; }
+pre code { color: #fff; overflow-wrap: anywhere; }
+blockquote { margin: 28px 0; padding: 16px 20px; border-left: 3px solid var(--lc); background: var(--blue-soft); }
+blockquote p { margin: 0; }
+hr { border: 0; margin: 36px 0; }
+.table-wrap { overflow-x: auto; margin: var(--u) 0; }
+table { width: 100%; border-collapse: collapse; border: var(--linewidth) solid var(--fg); font-family: var(--ff-gsf); font-size: var(--f-14); }
+table thead { border-bottom: var(--linewidth) solid var(--fg); }
+table tbody > tr { border-bottom: 1px dotted var(--fg); }
+th, td { padding: .35rem .45rem; border-left: 1px dotted var(--fg); vertical-align: top; }
+th { text-align: left; font-weight: 400; }
+td { font-weight: 300; }
+.footer { position: relative; margin: calc(4 * var(--u)) 0; font-size: var(--f-14); }
+.footer-top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+/* The explanatory figures inherit the same grid and black-on-white treatment. */
+.explainer { margin: 34px 0 42px; border: 1px solid var(--fg); border-radius: 0; overflow: hidden; }
+.explainer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--fg); }
+.explainer-title { font-size: var(--f-16); font-weight: 600; }
+.live-label { color: var(--muted); font: 11px/1 var(--ff-gsm); }
+.demo-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(230px, .85fr); }
+.instrument { padding: 20px; border-right: 1px solid var(--border); background: var(--soft); min-width: 0; }
+.demo-copy { padding: 20px; min-width: 0; }
+.step-number { color: var(--lc); font: 11px/1.4 var(--ff-gsm); }
+.demo-copy h3 { font-size: var(--f-20); margin: 9px 0 10px; }
+.demo-copy p { color: var(--muted); font-size: var(--f-14); line-height: 1.6; margin: 0 0 16px; }
+.demo-equation { display: block; padding: 12px; background: #000; color: #fff; font: 12px/1.65 var(--ff-gsm); white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 3px; }
+.source-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.source-box { border: 1px solid var(--border); background: var(--bg); padding: 10px; border-radius: 3px; font-family: var(--ff-gsm); }
+.source-box span { display: block; color: var(--muted); font-size: 10px; }
+.source-box strong { display: block; margin-top: 4px; font-size: 13px; }
+.memory-label { color: var(--muted); font: 10px/1.4 var(--ff-gsm); margin: 14px 0 7px; }
+.memory-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.memory-cell { min-width: 0; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font: 9px/1 var(--ff-gsm); transition: background 200ms ease, border-color 200ms ease; }
+.memory-cell.is-buffer { background: var(--blue-soft); border-color: var(--lc); color: var(--lc); }
+.memory-cell.is-overflow { background: var(--overflow-soft); border-color: var(--overflow); color: var(--overflow); }
+.wrapper-slots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+.wrapper-slot { padding: 10px 6px; border: 1px solid var(--border); background: var(--bg); font: 10px/1.5 var(--ff-gsm); text-align: center; }
+.wrapper-slot.is-hot { border-color: var(--overflow); background: var(--overflow-soft); color: var(--overflow); }
+.demo-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 13px 18px; border-top: 1px solid var(--border); }
+.demo-button { border: 1px solid var(--fg); background: var(--bg); color: var(--fg); font: 12px/1 var(--ff-gst); padding: 9px 12px; border-radius: 0; cursor: pointer; }
+.demo-button:hover { background: var(--fg); color: var(--bg); }
+.demo-button.primary { background: var(--lc); color: #fff; border-color: var(--lc); }
+.step-dots { display: flex; gap: 6px; margin-left: auto; }
+.step-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--border); cursor: pointer; }
+.step-dot.active { background: var(--lc); }
+.chain-nodes { display: grid; gap: 5px; }
+.chain-node { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--border); background: var(--bg); font: 11px/1.4 var(--ff-gsm); }
+.chain-node .node-index { color: var(--muted); }
+.chain-node.active { border-color: var(--lc); background: var(--blue-soft); }
+.chain-node.done { border-color: var(--good); }
+.arena-readout { margin-top: 14px; padding: 12px; background: #000; color: #fff; font: 11px/1.7 var(--ff-gsm); border-radius: 3px; }
+.arena-readout .hot { color: #f3b79b; }
+.arena-readout .good { color: #91dfbb; }
+.video-figure { margin: 34px 0 42px; }
+.video-figure video { width: 100%; max-width: 420px; display: block; background: #000; border: 1px solid var(--border); border-radius: 4px; }
+.video-figure figcaption { font-size: var(--f-14); color: var(--muted); margin-top: 10px; line-height: 1.6; max-width: 640px; }
+@media(min-width: 800px) {
+  .post-title, .post-meta { grid-column: 1/8; }
+  .post-content > *, .post-header > * { grid-column: 1/7; }
+  .post-content > .code-wrap { grid-column: 1/9; }
+  .post-content > .explainer, .post-content > .video-figure { grid-column: 1/8; }
+}
+@media(min-width: 1044px) {
+  .post-title, .post-meta { grid-column: 2/7; }
+  .post-content > *, .post-header > * { grid-column: 2/7; }
+  .post-content > .code-wrap { grid-column: 2/8; }
+  .post-content > .explainer, .post-content > .video-figure { grid-column: 2/8; }
+  .post-title { font-size: var(--f-48); }
+}
+@media(min-width: 1440px) {
+  .post-content > *, .post-header > * { grid-column: 2/6; }
+  .post-content > .code-wrap { grid-column: 2/6; }
+  .post-content > .explainer, .post-content > .video-figure { grid-column: 2/7; }
+}
+@media(max-width: 720px) {
+  .demo-body { grid-template-columns: 1fr; }
+  .instrument { border-right: 0; border-bottom: 1px solid var(--border); }
+}
+@media(max-width: 480px) {
+  .meta-row { grid-template-columns: 1fr; gap: 2px; }
+  .source-boxes { grid-template-columns: 1fr; }
+  .memory-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wrapper-slots { grid-template-columns: 1fr; }
+  .step-dots { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Front-page additions: the signature byline and the writeup call to action. */
+.byline { font-family: var(--ff-gsf); font-size: var(--f-16); letter-spacing: .05em; }
+.byline a { font-weight: 500; }
+.readmore { margin: 38px 0 30px; }
+.readmore-link {
+  font-family: var(--ff-gsm);
+  font-size: var(--f-16);
+  font-weight: 300;
+  letter-spacing: .025em;
+  text-decoration: none;
+  color: var(--fg);
+  display: inline-block;
+  outline: 1px solid var(--fg);
+  padding: .6em 1.1em;
+}
+.readmore-link:hover { background: var(--fg); color: var(--bg); }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <div class="logo"><a href="#post-title">ZeroFrame</a></div>
+  <hr class="lifted">
+  <nav class="site-nav" aria-label="Site sections">
+    <ul>
+      <li><a class="navlink" href="writeup.html"><span class="navlink-text">full writeup</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <article class="grid">
+    <header class="post-header">
+      <h1 class="post-title" id="post-title">ZeroFrame: It Never Even Played</h1>
+      <div class="post-meta">
+        <a class="post-date" href="#post-title">2026-Oct-27</a>
+        <span class="post-author"><a href="https://x.com/Sil3nt_root" target="_blank" rel="noreferrer">Sil3nt_root</a>, security researcher</span>
+      </div>
+    </header>
+    <section class="post-content post-content-full">
+<p>The video never played. I keep coming back to that.</p>
+<p>A message lands in your WhatsApp chat. You don't tap anything. The video never plays. And while the bubble just sits there, Apple's own video decoder is already parsing bytes I chose, in a system process, on every iPhone and Mac I tested.</p>
+<p>I found the bug at the end of August, reading the HEVC parser in IDA. By the first week of September I could kill the decode daemon on demand, zero interaction, and I watched it happen live. A few days later I was choosing the exact 64-bit value Apple's own code hands to <code>free()</code>. Two file-chosen numbers, one pointer, gone.</p>
+<p>The bug itself is almost embarrassing. The parser reads your video's configuration in two passes. One pass counts, the other copies. They don't do the same math. A file says 257 entries, the parser truncates that to 1, allocates room for one, then copies all 257. The overflow is fully controlled, byte for byte, and it fires at thumbnail time. Before the first frame is ever decoded. Hence the name: zero clicks, and it never even played.</p>
+<p>And because this is the system decoder, the app doesn't matter. WhatsApp, Safari, AirDrop, QuickLook. They all hand files to the same parser. That's what makes this thing big.</p>
+<p>My favorite proof of that: I send the weapon on WhatsApp, then open Instagram. Reels spin forever. They never decode.</p>
+<p>Nothing touched Instagram. The message went to WhatsApp. But reels decode through the same system daemon I just killed, and it doesn't come back on its own. It crash-loops, the playback daemon dies in the cascade, and that one never respawns without a reboot. Every app on the phone that plays video is now broken. Video below.</p>
+<figure class="video-figure">
+  <video controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="insta-kill-daemon.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <figcaption>Instagram on the same phone, after the WhatsApp weapon fires. Reels never decode: the system decode daemon is dead, and the playback daemon died in the cascade and does not respawn without a reboot.</figcaption>
+</figure>
+
+<p>On a Mac without MTE hardware I pushed it further and got a real arbitrary write: chosen bytes, chosen address inside the allocator's arena, delivered by decoding two ordinary video files. No debugger anywhere in the chain. The allocator's own teardown does the write for you, which is the part I still find funny.</p>
+<p>What I didn't get is PC control. PAC closed every single road, and I counted every branch in the media stack to prove it, not guess it. I'm honest about that in the writeup. But a video thumbnail that turns into an arbitrary write is still a very bad day for whoever is holding the phone.</p>
+<p>The full story is long, and I kept everything in it: every dead end, the allocator teardown I took apart at 2 AM, the mutex that became a survival trick, and the 22 times I was wrong and wrote it down anyway.</p>
+<p class="readmore"><a class="readmore-link" href="writeup.html">Read the full writeup</a></p>
+<p>Patched October 27. That's the only reason you're reading this.</p>
+<p class="byline">-- <a href="https://x.com/Sil3nt_root" target="_blank" rel="noreferrer">Sil3nt_root</a>, security researcher</p>
+    </section>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-top"><span>ZeroFrame / patched 2026-10-27</span><a href="writeup.html">Full writeup</a></div>
+</footer>
+</body>
+</html>

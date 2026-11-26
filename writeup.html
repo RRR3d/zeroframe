@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroFrame</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Google+Sans+Mono:ital,wght@0,1..1000;1,1..1000&display=swap");
+/* Layout and typography mirrored from projectzero.google's public white theme. */
+:root {
+  --ff-gsf: "Google Sans Flex", serif;
+  --ff-gst: "Google Sans Text", Arial, sans-serif;
+  --ff-gsm: "Google Sans Mono", monospace;
+  --u: 0.625rem;
+  --linewidth: 2px;
+  --f-12: 0.75rem;
+  --f-14: 0.875rem;
+  --f-16: 1rem;
+  --f-20: 1.25rem;
+  --f-24: 1.5rem;
+  --f-32: 2rem;
+  --f-48: 3rem;
+  --f-64: 4rem;
+  --f-logo: var(--f-64);
+  --black: #202323;
+  --fg: #000;
+  --bg: #fff;
+  --ac: #e9532f;
+  --lc: #173f8e;
+  --lh: #0000ff;
+  --soft: #f8f9fa;
+  --border: #dadce0;
+  --muted: #5f6368;
+  --blue-soft: #e8f0fe;
+  --overflow: #b3261e;
+  --overflow-soft: #fce8e6;
+  --good: #137333;
+  color-scheme: light;
+}
+@media(min-width: 800px) { :root { --f-logo: 6rem; } }
+@media(min-width: 1044px) { :root { --f-logo: 8rem; } }
+* { box-sizing: border-box; }
+*:focus { outline: calc(2 * var(--linewidth)) solid var(--ac); }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: calc(2 * var(--u));
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-gst);
+  font-size: var(--f-16);
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media(min-width: 800px) { body { padding: calc(4 * var(--u)); } }
+a { color: var(--lc); text-decoration: underline; }
+a:hover { color: var(--lh); }
+.page-header { position: relative; margin-bottom: calc(3 * var(--u)); }
+.logo { font-size: var(--f-logo); font-weight: 700; line-height: .6em; text-align: center; }
+.logo a { color: rgba(0,0,0,0); -webkit-text-stroke: var(--linewidth) var(--fg); letter-spacing: -.05em; text-decoration: none; }
+.logo a:hover { color: var(--fg); }
+.lifted { border: none; height: var(--linewidth); background: var(--fg); position: relative; top: calc(-.14 * var(--f-logo)); }
+.site-nav { font-size: var(--f-16); }
+.site-nav ul { list-style: none; padding: 0; margin: 0; }
+.site-nav a { font-family: var(--ff-gsf); font-weight: 300; text-transform: lowercase; text-decoration: none; color: var(--fg); }
+.site-nav a:hover { text-decoration: underline; }
+.navlink-text { display: inline-block; padding: 0 var(--u); }
+@media(min-width: 800px) {
+  .logo { text-align: left; }
+  .site-nav { text-align: right; margin-top: calc(2 * var(--u)); }
+  .site-nav li { display: inline-block; margin-left: 2em; }
+  .site-nav a { padding: .25em; }
+}
+@media(max-width: 799px) {
+  .lifted { display: none; }
+  .site-nav { margin-top: 2rem; }
+  .site-nav li { margin: .5em 1.5em .5em 0; display: inline-block; }
+}
+.grid { display: initial; }
+@media(min-width: 480px) {
+  .grid { display: grid; grid-template-columns: repeat(8, 1fr); grid-auto-rows: min-content; grid-gap: var(--u) calc(2 * var(--u)); }
+}
+article .post-header { margin: calc(4 * var(--u)) 0; }
+.post-title, .post-meta { grid-column: 1/9; }
+.post-title { font-family: var(--ff-gst); font-size: var(--f-32); font-weight: 700; line-height: 1em; letter-spacing: -.025em; margin: 0; }
+.post-meta { margin-top: 20px; }
+.post-date { font-family: var(--ff-gsm); font-size: var(--f-12); font-weight: 300; line-height: 1em; letter-spacing: .025em; text-decoration: none; color: var(--fg); display: inline-block; outline: 1px solid var(--fg); padding: .5em; margin-right: .5rem; text-transform: uppercase; }
+.post-date:hover { background: var(--fg); color: var(--bg); }
+.post-author { font-family: var(--ff-gsf); font-size: var(--f-16); font-weight: 300; line-height: 1.5rem; letter-spacing: .05em; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px; font-size: var(--f-14); }
+.post-content, .post-header { display: inherit; grid-template-columns: subgrid; grid-auto-rows: min-content; grid-gap: inherit; grid-column: 1/9; }
+.post-content > *, .post-header > * { grid-column: 1/9; }
+.post-content { line-height: 1.75em; }
+.post-content p { font-weight: 300; margin: .25em 0 1em; overflow-wrap: break-word; }
+.post-content h2, .post-content h3, .post-content h4 { line-height: 1.2; margin-bottom: var(--u); }
+.post-content h2 { margin-top: .5em; font-size: var(--f-32); font-weight: 800; }
+.post-content h3 { font-size: var(--f-32); font-weight: 400; }
+.post-content h4 { font-size: var(--f-20); font-weight: 800; }
+.post-content ol, .post-content ul { padding-left: calc(3 * var(--u)); }
+.post-content ol li, .post-content ul li { margin: .5em 0; }
+.subtitle { font-size: var(--f-20); line-height: 1.5; }
+.research-meta { margin: 28px 0 36px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.meta-row { display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 18px; padding-block: 6px; font-size: var(--f-14); }
+.meta-label { color: var(--muted); }
+code { font-family: var(--ff-gsm); color: var(--ac); font-weight: normal; overflow-wrap: anywhere; }
+.code-wrap { overflow-x: auto; }
+pre { white-space: pre-wrap; padding: 1em; border-radius: 1rem; margin: var(--u) 0; background: #000; color: #fff; line-height: 1.2em; font-size: var(--f-14); font-weight: 300; min-width: 0; }
+pre code { color: #fff; overflow-wrap: anywhere; }
+blockquote { margin: 28px 0; padding: 16px 20px; border-left: 3px solid var(--lc); background: var(--blue-soft); }
+blockquote p { margin: 0; }
+hr { border: 0; margin: 36px 0; }
+.table-wrap { overflow-x: auto; margin: var(--u) 0; }
+table { width: 100%; border-collapse: collapse; border: var(--linewidth) solid var(--fg); font-family: var(--ff-gsf); font-size: var(--f-14); }
+table thead { border-bottom: var(--linewidth) solid var(--fg); }
+table tbody > tr { border-bottom: 1px dotted var(--fg); }
+th, td { padding: .35rem .45rem; border-left: 1px dotted var(--fg); vertical-align: top; }
+th { text-align: left; font-weight: 400; }
+td { font-weight: 300; }
+.footer { position: relative; margin: calc(4 * var(--u)) 0; font-size: var(--f-14); }
+.footer-top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+/* The explanatory figures inherit the same grid and black-on-white treatment. */
+.explainer { margin: 34px 0 42px; border: 1px solid var(--fg); border-radius: 0; overflow: hidden; }
+.explainer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--fg); }
+.explainer-title { font-size: var(--f-16); font-weight: 600; }
+.live-label { color: var(--muted); font: 11px/1 var(--ff-gsm); }
+.demo-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(230px, .85fr); }
+.instrument { padding: 20px; border-right: 1px solid var(--border); background: var(--soft); min-width: 0; }
+.demo-copy { padding: 20px; min-width: 0; }
+.step-number { color: var(--lc); font: 11px/1.4 var(--ff-gsm); }
+.demo-copy h3 { font-size: var(--f-20); margin: 9px 0 10px; }
+.demo-copy p { color: var(--muted); font-size: var(--f-14); line-height: 1.6; margin: 0 0 16px; }
+.demo-equation { display: block; padding: 12px; background: #000; color: #fff; font: 12px/1.65 var(--ff-gsm); white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 3px; }
+.source-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.source-box { border: 1px solid var(--border); background: var(--bg); padding: 10px; border-radius: 3px; font-family: var(--ff-gsm); }
+.source-box span { display: block; color: var(--muted); font-size: 10px; }
+.source-box strong { display: block; margin-top: 4px; font-size: 13px; }
+.memory-label { color: var(--muted); font: 10px/1.4 var(--ff-gsm); margin: 14px 0 7px; }
+.memory-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.memory-cell { min-width: 0; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font: 9px/1 var(--ff-gsm); transition: background 200ms ease, border-color 200ms ease; }
+.memory-cell.is-buffer { background: var(--blue-soft); border-color: var(--lc); color: var(--lc); }
+.memory-cell.is-overflow { background: var(--overflow-soft); border-color: var(--overflow); color: var(--overflow); }
+.wrapper-slots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+.wrapper-slot { padding: 10px 6px; border: 1px solid var(--border); background: var(--bg); font: 10px/1.5 var(--ff-gsm); text-align: center; }
+.wrapper-slot.is-hot { border-color: var(--overflow); background: var(--overflow-soft); color: var(--overflow); }
+.demo-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 13px 18px; border-top: 1px solid var(--border); }
+.demo-button { border: 1px solid var(--fg); background: var(--bg); color: var(--fg); font: 12px/1 var(--ff-gst); padding: 9px 12px; border-radius: 0; cursor: pointer; }
+.demo-button:hover { background: var(--fg); color: var(--bg); }
+.demo-button.primary { background: var(--lc); color: #fff; border-color: var(--lc); }
+.step-dots { display: flex; gap: 6px; margin-left: auto; }
+.step-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--border); cursor: pointer; }
+.step-dot.active { background: var(--lc); }
+.chain-nodes { display: grid; gap: 5px; }
+.chain-node { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--border); background: var(--bg); font: 11px/1.4 var(--ff-gsm); }
+.chain-node .node-index { color: var(--muted); }
+.chain-node.active { border-color: var(--lc); background: var(--blue-soft); }
+.chain-node.done { border-color: var(--good); }
+.arena-readout { margin-top: 14px; padding: 12px; background: #000; color: #fff; font: 11px/1.7 var(--ff-gsm); border-radius: 3px; }
+.arena-readout .hot { color: #f3b79b; }
+.arena-readout .good { color: #91dfbb; }
+.video-figure { margin: 34px 0 42px; }
+.video-figure video { width: 100%; max-width: 420px; display: block; background: #000; border: 1px solid var(--border); border-radius: 4px; }
+.video-figure figcaption { font-size: var(--f-14); color: var(--muted); margin-top: 10px; line-height: 1.6; max-width: 640px; }
+@media(min-width: 800px) {
+  .post-title, .post-meta { grid-column: 1/8; }
+  .post-content > *, .post-header > * { grid-column: 1/7; }
+  .post-content > .code-wrap { grid-column: 1/9; }
+  .post-content > .explainer, .post-content > .video-figure { grid-column: 1/8; }
+}
+@media(min-width: 1044px) {
+  .post-title, .post-meta { grid-column: 2/7; }
+  .post-content > *, .post-header > * { grid-column: 2/7; }
+  .post-content > .code-wrap { grid-column: 2/8; }
+  .post-content > .explainer, .post-content > .video-figure { grid-column: 2/8; }
+  .post-title { font-size: var(--f-48); }
+}
+@media(min-width: 1440px) {
+  .post-content > *, .post-header > * { grid-column: 2/6; }
+  .post-content > .code-wrap { grid-column: 2/6; }
+  .post-content > .explainer, .post-content > .video-figure { grid-column: 2/7; }
+}
+@media(max-width: 720px) {
+  .demo-body { grid-template-columns: 1fr; }
+  .instrument { border-right: 0; border-bottom: 1px solid var(--border); }
+}
+@media(max-width: 480px) {
+  .meta-row { grid-template-columns: 1fr; gap: 2px; }
+  .source-boxes { grid-template-columns: 1fr; }
+  .memory-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wrapper-slots { grid-template-columns: 1fr; }
+  .step-dots { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="page-header">
+  <div class="logo"><a href="#post-title">ZeroFrame</a></div>
+  <hr class="lifted">
+  <nav class="site-nav" aria-label="Main sections">
+    <ul>
+      <li><a href="#3-the-bug-i-found-two-passes-that-disagree"><span class="navlink-text">the bug</span></a></li>
+      <li><a href="#write-demo"><span class="navlink-text">the write</span></a></li>
+      <li><a href="#11-the-methodology-i-would-reuse"><span class="navlink-text">methodology</span></a></li>
+      <li><a href="#13-the-timeline-one-screen"><span class="navlink-text">timeline</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <article class="grid">
+    <header class="post-header">
+      <h1 class="post-title" id="post-title">ZeroFrame: It Never Even Played: A 0-Click Exploit in Apple's HEVC Decoder</h1>
+      <div class="post-meta">
+        <a class="post-date" href="#post-title">2026-Oct-27</a>
+        <span class="post-author"><a href="https://x.com/Sil3nt_root" target="_blank" rel="noreferrer">Sil3nt_root</a>, security researcher</span>
+      </div>
+      <div class="hero-links">
+        <a href="#two-pass-demo">Animate the bug</a>
+        <a href="#2-i-started-with-whatsapp-not-with-the-decoder-aug-22-29">Start the story</a>
+      </div>
+    </header>
+    <section class="post-content post-content-full">
+      <p class="subtitle">The complete story of a counting bug in Apple's HEVC decoder - from a WhatsApp surface map, through five platforms, ten crash classes, a mutex that became a survival trick, an allocator torn apart instruction by instruction at two in the morning, one file-only arbitrary write, and twenty-two retractions - to a patch</p>
+      <div class="research-meta"><div class="meta-row"><span class="meta-label">Bug class</span><span>heap memory corruption (count/copy desync) in <code>AppleVideoDecoder</code> (<code>AVD.videodecoder</code>), reached through HEVC <code>hvcC</code>/<code>lhvC</code> parameter-set parsing at decoder <strong>session-create time</strong> - before a single frame is decoded</span></div>
+<div class="meta-row"><span class="meta-label">Where it runs</span><span><code>videocodecd</code> on iOS, <code>VTDecoderXPCService</code> on macOS</span></div>
+<div class="meta-row"><span class="meta-label">Campaign window</span><span>2026-08-22 to 2026-10-27 (discovery 08-30/31; last receipts 10-15; patched 10-27)</span></div>
+<div class="meta-row"><span class="meta-label">Platforms exercised</span><span>iOS 18.5 (22F76), iOS 26.6.1 (23G83), iOS 27.0.1 (24A446), macOS 26.6, macOS 27.0 (26A428)</span></div>
+<div class="meta-row"><span class="meta-label">Hardware</span><span>iPhone 11, iPhone 13 Pro, iPhone 14 Pro Max, iPhone 16 Pro, iPhone 17 Pro Max (MTE), MacBook M4 (a friend's rig, no MTE hardware), MacBook M5 Pro (mine, MTE enforced)</span></div>
+<div class="meta-row"><span class="meta-label">Status</span><span>patched as of 2026-10-27 - which is the only reason you are reading this.</span></div>
+<div class="meta-row"><span class="meta-label">Author</span><span><a href="https://x.com/Sil3nt_root" target="_blank" rel="noreferrer">Sil3nt_root</a>, security researcher</span></div></div>
+      <h2 id="0-why-i-m-writing-this-today">0. Why I'm writing this today</h2>
+<p>Everything below was found, exploited, verified, re-verified, and in several painful cases <em>un</em>-verified on devices I own or co-own, over roughly nine weeks. I sat on all of it because the bug was live on every current platform I could test. It got patched today, the day I started writing this. So now it's a story instead of a weapon, and I want to tell it the way it actually happened - the dead ends included, because the dead ends are most of the story.</p>
+<p>One note on style before we start. Somewhere in week two I adopted a rule that saved the whole thing: <strong>receipts or it didn't happen.</strong> Every claim in my notes carries a grade - OBSERVED, TESTED, CONFIRMED, or VERIFIED - and a receipt: a crash file, a debugger stop with real registers, an md5, an instruction-level disassembly of the exact binary. A 9,925-line campaign ledger holds the chronology; a retraction register with 22 numbered entries holds the corrections. I've kept that discipline here. When I say something happened, there's a corpse file or a breakpoint stop behind it. When I say something <em>didn't</em> happen, that's receipted too. My favorite artifacts of this campaign are the retractions, and I'm weirdly proud of that.</p>
+<p>A second note: this was a two-rig campaign for most of its life. A friend ran a parallel track - their M4 Mac and their iPhone 14 Pro Max, their own receipts - and the cross-validation between the rigs, sometimes correcting each other's claims within hours, is a genuine part of the technique. Where a receipt is theirs, I say so.</p>
+<p>This is not arranged as a final-state exploit manual. It follows the order in which I actually learned things. I tried routes that looked right and failed, celebrated results that later turned out to be measurement errors, and occasionally found that a wall I had mapped on one build had quietly disappeared on another. The full disassembly is here because the story depends on it.</p>
+<hr>
+<h2 id="1-what-i-ended-up-with">1. What I ended up with</h2>
+<p>Before the story, here is the short version for anyone who wants the result first.</p>
+<p><strong>The bug.</strong> Apple's HEVC decoder parses the <code>hvcC</code>/<code>lhvC</code> configuration records, the MP4 boxes that carry VPS/SPS/PPS parameter sets, with <strong>two passes</strong>: a counting/summing pass that decides allocation sizes and gates, and a copy/fill pass that moves data and stamps lengths. On every build I examined, those two passes can be made to <strong>disagree</strong> - through a length lie, a count desync, a u8 truncation, or an unbounded march cursor, depending on the build. The result in every form: <strong>file-chosen values land at file-chosen or boundary-relative offsets in the decoder's live heap state.</strong> It fires at session-create. A thumbnail is enough. On WhatsApp, a received video's thumbnail decoding in an open chat is enough - that's zero clicks.</p>
+<p><strong>That reachability is a large part of what makes the bug powerful.</strong> It is not tied to WhatsApp or to one application's parser. It lives in Apple's system decoder. Anything that decodes a hostile HEVC video or generates its thumbnail through this path can trigger the same bug. WhatsApp, Safari, AirDrop, iMessage/QuickLook, avconvert, and qlmanage were just different doors into the same code. Once the AVD HEVC configuration parse runs, no additional application-specific bug is needed.</p>
+<p><strong>The strongest result, on macOS 27.0 with an M4 and no MTE hardware:</strong> a <strong>scoped arbitrary write</strong>:</p>
+<div class="code-wrap"><pre><code>WRITE(addr = mfm_arena + 0x10000 + 16·x11, value = the weapon&#x27;s own NAL pad bytes)</code></pre></div>
+<p>It is slide-independent and delivered by <strong>decoding two video files</strong>: a weapon, then a legal carrier 3 to 6 seconds later. The debugger was used strictly eyes-only for verification. The chain is: count-wrap heap overflow; the allocator's own teardown unlink executes a raw store with my file bytes as operands; that store poisons the bump-serve hint; the next legal decode's quiet allocation is served at my chosen arena-relative address; the fill copies my bytes there.</p>
+<p>Alongside it I had a crash-echo <strong>read oracle</strong>, where dying consumers expose the file bytes they consumed in fault addresses and registers, a survival pre-shape that lets the service live through its own corrupted teardown, and a full map of why PC control never followed.</p>
+<p><strong>The per-platform results</strong>, all hardware-receipted:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Primitive</th>
+<th>macOS 26</th>
+<th>macOS 27</th>
+<th>iOS 18.5</th>
+<th>iOS 26.6.1</th>
+<th>iOS 27.0.1</th>
+</tr></thead><tbody>
+<tr><td>0-click delivery</td><td>-</td><td>Safari (receipted, gated)</td><td>WhatsApp byte-verbatim ×5 + Safari</td><td>WhatsApp 0c kill</td><td>AirDrop; Safari lane</td></tr>
+<tr><td>Kill / DoS</td><td>bench</td><td>MLPPS ~80% + client stall</td><td>on demand, multi-class</td><td>on demand, 10 classes</td><td>deterministic kill chassis</td></tr>
+<tr><td>Silent write</td><td>-</td><td><strong>arena-window ARW + hint poison</strong></td><td>value stamp (fixed slots)</td><td>aimed ~48MB silent window</td><td>bounded silent overflow</td></tr>
+<tr><td>Chosen <code>free()</code></td><td>-</td><td>via arena chain</td><td>receipted (chosen 64-bit value)</td><td>receipted</td><td>- (route law: bitmap, not unlink)</td></tr>
+<tr><td>Read</td><td>-</td><td>crash-echo oracle (+ friend's aimed-load oracle)</td><td>bounded RWW ×9 (lab)</td><td>-</td><td>OOB-read carpet, 66,744 B</td></tr>
+<tr><td>PC control / RCE</td><td>-</td><td><strong>CLOSED (PAC, 6 lanes)</strong></td><td>CLOSED (census: 0 unauthenticated branches)</td><td>not achieved</td><td>not achieved</td></tr>
+</tbody></table></div>
+<p><strong>What I never got:</strong> program-counter control, anywhere. PAC closes every call site in the modern media stack - I measured that with a full branch-plane census, I didn't assume it. The last sections are about that wall and the one doctrine that survives it. And to be honest I did not want to fight with PAC at that time.</p>
+<hr>
+<h2 id="2-i-started-with-whatsapp-not-with-the-decoder-aug-22-29">2. I started with WhatsApp, not with the decoder (Aug 22-29)</h2>
+<p>This campaign began as a continuation of a WhatsApp research program. I was already ten findings deep when ZeroFrame became number eleven. I was not sitting down to audit AppleVideoDecoder. I was trying to decide which part of WhatsApp's remote surface was worth the next block of time.</p>
+<p>The setup was a jailbroken test device, a custom WhatsApp linked-device session with protobuf-level wire control, Frida, and IDA. From that session I could send frames through the real server path; the server relayed them and stripped only a few fields. The useful question was not "what can I send?" but "what does the receiver actually parse, and in which process?"</p>
+<p>I spent the first two days writing a dossier of WhatsApp-relevant RCE families from 2020 through 2026. It included ForcedEntry (CVE-2021-30860, CoreGraphics JBIG2 via iMessage), the 2025 linked-device-sync chain (CVE-2025-55177 plus CVE-2025-43300, an ImageIO OOB write through a crafted DNG), WebP/CVE-2023-4863, the call-signaling UAF family (CVE-2021-24042, CVE-2022-36934, CVE-2023-38537/38538), the protobuf-c envelope, and voice-note opus decode.</p>
+<p>That review killed some attractive but wrong directions. The 2025 zero-click campaign was not a voice-note bug; that association is older folklore. WhatsApp's bundled WebP was already patched. CVE-2025-30406 is not a WhatsApp vulnerability. Removing those candidates early saved me from auditing already-closed ground.</p>
+<p>After that, the surfaces I still cared about were:</p>
+<ol><li>protobuf envelope / <code>WAPB*</code> unknown-field parsing,</li><li>group-call / call-log state machine,</li><li>voice-note opus decode,</li><li>linked-device sync trust boundary,</li><li><strong>video-thumbnail / streaming-MP4 first-chunk path</strong>.</li></ol>
+<p>The video path won for a simple reason: it had a strong precedent and weak audit coverage. CVE-2022-27492, a crafted-video integer underflow leading to RCE on iOS, proved the class. My live traces showed that the video path parses the <strong>first chunk of a received video before the download completes</strong> and generates thumbnails from that chunk. I also ran a string census of the WhatsApp binary and found <strong>zero</strong> <code>hvcC</code>/<code>lhvC</code> strings. WhatsApp never parses those configuration records itself. It hands the raw file to AVFoundation, which re-derives the parameter sets and hands them to the system decoder.</p>
+<p>That changed the target. The parser worth reading was not in WhatsApp at all. It was in <code>/System/Library/Video/Plug-Ins/AppleVideoDecoder.bundle</code>.</p>
+<p>On August 30 I opened the arm64e slice in IDA and started reading <code>decodeHEVCDecoderConfigurationRecord</code> at <code>0xC33E0</code>: 6,340 bytes, 310 basic blocks, reachable from four call sites inside <code>_AppleAVDWrapperHEVCDecoderCreateInstance</code>. It runs in <code>VTDecoderXPCService</code> on macOS and inside <code>videocodecd</code> on iOS, at <strong>session-create time</strong>, when a format description is built. That happens at thumbnail or decode entry, before any sample data is needed.</p>
+<p>By the end of August 31, I had the bug. The next problem was proving that the arithmetic I saw on screen really did what I thought it did.</p>
+<hr>
+<h2 id="3-the-bug-i-found-two-passes-that-disagree">3. The bug I found: two passes that disagree</h2>
+<p>This is the technical interlude the rest of the story depends on. Everything later - the primitives, the walls, the receipts, and the corrections - follows from these mechanics. Addresses are labeled per build because the offsets differ between platforms while the pattern stays the same:</p>
+<ul><li><strong>macOS 26.6:</strong> <code>AppleVideoDecoder.bundle</code> arm64e, <code>decodeHEVCDecoderConfigurationRecord</code> at <code>0xC33E0</code> (6,340 bytes, 310 basic blocks), reached from four call sites in <code>_AppleAVDWrapperHEVCDecoderCreateInstance</code></li><li><strong>iOS 26.6.1 (23G83):</strong> <code>AVD.videodecoder</code> in the dyld cache, <code>_CreateHeaderBuffer</code> at <code>0x29fe2b6e4</code></li><li><strong>iOS 18.5 (22F76):</strong> subcache .44, CHB at <code>0x2237728bc</code></li><li><strong>iOS 27.0.1 (24A446):</strong> CHB1 at <code>0x22a9af464</code>, walk fn at <code>0x22a9af710</code>, march fn at <code>0x22a9af9bc</code></li></ul>
+<p><strong>The short version.</strong> The parser reads the HEVC configuration boxes from the file's sample entry and processes them in two passes. A counting pass computes totals, applies gates, and sizes three heap allocations. A copy pass fills those allocations and stamps each parsed NAL length into a table embedded in the decoder's live state object. The passes use different arithmetic. The count pass truncates, the gates check residues rather than totals, and the copy pass is bounded by what it reads, not by what it writes. When a file makes the passes disagree, the copy writes past the allocation with attacker-chosen bytes, and the length-stamping loop, which I called the march, walks through the decoder object's fields. Both writes happen during one parse at session-create, before a frame is decoded.</p>
+
+<section class="explainer" id="two-pass-demo" data-demo="bug" aria-labelledby="bug-demo-title">
+  <div class="explainer-head">
+    <div class="explainer-title" id="bug-demo-title">Watch the two passes disagree</div>
+    <span class="live-label">PARSER MODEL</span>
+  </div>
+  <div class="demo-body">
+    <div class="instrument">
+      <div class="source-boxes">
+        <div class="source-box"><span>hvcC</span><strong>16 SPS entries</strong></div>
+        <div class="source-box"><span>lhvC</span><strong>241 SPS entries</strong></div>
+      </div>
+      <div class="memory-label">Heap allocation and the fill</div>
+      <div class="memory-grid" aria-label="Animated heap buffer">
+        <span class="memory-cell" data-bug-cell="0">42 B</span><span class="memory-cell" data-bug-cell="1">alloc</span><span class="memory-cell" data-bug-cell="2">alloc</span><span class="memory-cell" data-bug-cell="3">end</span>
+        <span class="memory-cell" data-bug-cell="4">+1</span><span class="memory-cell" data-bug-cell="5">+2</span><span class="memory-cell" data-bug-cell="6">+3</span><span class="memory-cell" data-bug-cell="7">+4</span>
+        <span class="memory-cell" data-bug-cell="8">+5</span><span class="memory-cell" data-bug-cell="9">+6</span><span class="memory-cell" data-bug-cell="10">+7</span><span class="memory-cell" data-bug-cell="11">645 B</span>
+      </div>
+      <div class="memory-label">The in-object march</div>
+      <div class="wrapper-slots">
+        <div class="wrapper-slot" data-bug-slot="68">entry 68<br>mode</div>
+        <div class="wrapper-slot" data-bug-slot="70">entry 70<br>ptr low</div>
+        <div class="wrapper-slot" data-bug-slot="71">entry 71<br>ptr high</div>
+      </div>
+    </div>
+    <div class="demo-copy">
+      <div class="step-number" data-field="bug-step">Step 1 of 5</div>
+      <h3 data-field="bug-title">The file declares two sources</h3>
+      <p data-field="bug-body">Sixteen SPS entries arrive in hvcC. Another 241 arrive in lhvC. Each individual array passes its own per-array checks.</p>
+      <code class="demo-equation" data-field="bug-code">total = 16 + 241 = 257</code>
+    </div>
+  </div>
+  <div class="demo-controls">
+    <button class="demo-button primary" data-action="play" type="button">Play sequence</button>
+    <button class="demo-button" data-action="prev" type="button">Previous</button>
+    <button class="demo-button" data-action="next" type="button">Next step</button>
+    <div class="step-dots" data-field="bug-dots" aria-label="Choose a parser step"></div>
+  </div>
+</section>
+
+<h3 id="3-1-the-input-two-boxes-two-grammars">3.1 The input: two boxes, two grammars</h3>
+<p>An HEVC track in an MP4 carries its decoder configuration in the sample entry (<code>stsd</code>, using <code>hvc1</code> or <code>hev1</code>), as extension atoms. Two matter.</p>
+<p><strong><code>hvcC</code></strong> is the ISO/IEC 14496-15 decoder configuration record. It has a 22-byte fixed header, then arrays:</p>
+<div class="code-wrap"><pre><code>hvcC:
+  [ 0 .. 21 ]   fixed header (profile/tier/level, min_spatial_segmentation, ...)
+  [ 22 ]        numOfArrays (u8)
+  arrays from byte 23:
+    [ 0 ]       (completeness &lt;&lt; 7) | NAL_unit_type   (0x20=VPS, 0x21=SPS, 0x22=PPS)
+    [ 1 ]       numNalus (u8)
+    entries:
+      [ +0 ] +2  nalUnitLength (u16 BE)
+      [ +2 ] +N  the NAL unit itself (N = nalUnitLength bytes)</code></pre></div>
+<p><strong><code>lhvC</code></strong> is the layered-HEVC sibling. AVD does not parse it with the hvcC grammar. It uses a <strong>6-byte prefix</strong>, reads <code>numOfArrays</code> at <strong>byte 5</strong>, starts arrays at byte 6, and uses a <strong>u16</strong> per-array count:</p>
+<div class="code-wrap"><pre><code>lhvC (AVD&#x27;s grammar):
+  [ 0 .. 4 ]   prefix
+  [ 5 ]        numOfArrays
+  arrays from byte 6:
+    [ 0 ]      (completeness &lt;&lt; 7) | NAL_unit_type
+    [ +1 ] +2  numNalus (u16 BE)      ; 16-bit: 257-entry arrays are expressible
+    entries:   [u16 BE length][body]  (same as hvcC)</code></pre></div>
+<p>Spec-conformant lhvC parsers do not see what AVD sees because the header shapes differ. I initially got this wrong and lost a day to files that did nothing. Getting it right mattered for two reasons: it made the fill execute, and the u16 count let me express a 257-entry array on the wire.</p>
+<h3 id="3-2-the-door-raw-bytes-out-of-the-format-description">3.2 The door: raw bytes out of the format description</h3>
+<p>CHB's prologue pulls both boxes straight out of the client-built <code>CMFormatDescription</code>. There is no sanitization of either blob:</p>
+<div class="code-wrap"><pre><code>ext   = CMFormatDescriptionGetExtension(desc, kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms)
+v_hvcC = CFDictionaryGetValue(ext, &quot;hvcC&quot;)     ; CFData or CFArray-of-CFData, both accepted
+v_lhvC = CFDictionaryGetValue(ext, &quot;lhvC&quot;)     ; same
+
+buf1 = CFDataGetBytePtr(hvcC);  len1 = CFDataGetLength(hvcC)    ; to X20/X21
+buf2 = CFDataGetBytePtr(lhvC);  len2 = CFDataGetLength(lhvC)    ; to X22/X23</code></pre></div>
+<p>Everything downstream is driven by those four values. <code>len1</code> and <code>len2</code> are the only lengths against which this parser checks its bounds. That becomes important in the fill.</p>
+<h3 id="3-3-the-parser-family">3.3 The parser family</h3>
+<p>On the later builds I enumerated the whole family. These are the iOS 27 addresses; the same family exists across the campaign:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>fn</th>
+<th>address (24A446)</th>
+<th>what it is</th>
+</tr></thead><tbody>
+<tr><td>CHB0</td><td><code>0x22a9af088</code></td><td>H.264/avcC raw copy: <code>malloc(record_len - 4); memcpy(same size)</code>, safe</td></tr>
+<tr><td><strong>CHB1</strong></td><td><code>0x22a9af464</code></td><td>the HEVC/hvcC parser: validate, walk fn (<code>0x22a9af710</code>), then build engine (<code>0x22a9aca34</code>, <code>getHevcVpsSpsPpsBuffer</code>)</td></tr>
+<tr><td>CHB2</td><td><code>0x22a9af5e0</code></td><td>H.264 avcC to the JVT parser (<code>0x22a9d5bc4</code>), the serialized-config-lane twin with its own overflow</td></tr>
+</tbody></table></div>
+<p>CHB1's walk fn performs the two passes. The build engine then consumes the results, and it takes the <strong>wrapper object itself as an argument block</strong>:</p>
+<div class="code-wrap"><pre><code>getHevcVpsSpsPpsBuffer(wrapper, ...):
+  w0      = [wrapper + 0x15f8]                 ; codec selector
+  x2/x3/x4 = [wrapper + 0x15e8/0x15ec/0x15f0]  ; the three COUNT fields, march slots 64/65/66
+  tables   = wrapper + 0x1488 / + 0x1600 / + 0x1608
+  alloc    = Σ + 0x400
+  copy loops memcpy per table-read sizes       ; loop bounds = the count fields</code></pre></div>
+<p>So the corruption is consumed twice. The march can overwrite fields directly, and the stamped counts then drive the engine's copy loops.</p>
+<h3 id="3-4-pass-1-the-counting-walk">3.4 Pass 1: the counting walk</h3>
+<p>Pass 1, the hvcC and lhvC pre-scans, walks every array of both boxes and accumulates three totals plus three running maxima. It dispatches on the type byte and enforces caps for each known type:</p>
+<div class="code-wrap"><pre><code>; iOS 26.6.1, the caps in the shared parse (0x29fe2bd40 family)
+cmp  w8, #0x9
+b.hs bail          ; VPS running total must stay &lt; 9
+cmp  w8, #0x11
+b.hs bail          ; SPS total &lt; 16        (&quot;too many SPS&quot;)
+cmp  w8, #0x41
+b.hs bail          ; PPS total &lt; 64        (&quot;too many PPS %d&quot;, the log line)</code></pre></div>
+<p>It tracks the maximum NAL length per type through <code>csel</code> into <code>w28</code> (maxVPS), <code>w26</code> (maxSPS), and <code>w27</code> (maxPPS). The lhvC pre-scan handles only types 0x21/0x22 on several builds, validates per-array counts (<code>[1,16]</code> SPS, <code>[1,64]</code> PPS), and then <strong>adds its totals to the hvcC totals with no cumulative cap</strong>. Two sources feed one accumulator, and there is no ceiling on the sum.</p>
+<p>Two other details mattered later:</p>
+<ul><li><strong>Unknown-type arrays are skipped by both passes</strong> through <code>b.ne</code> around the type dispatch. A type-<code>0x27</code> array became a free place to hide bytes. Later weapon files used it to smuggle kilobytes past client sniffers.</li><li><strong>The pre-scan validates every declared entry of every known-type array before any allocation.</strong> Zero-length NALs die there with <code>-4</code> at four sites, two in the counting pass and two in the fill. This later proved that some of my apparent survival results had performed no writes at all. It is also why the march can never write the value zero.</li></ul>
+<h3 id="3-5-the-gates-arithmetic-that-only-looks-like-validation">3.5 The gates: arithmetic that only looks like validation</h3>
+<p>After counting and before allocating, the parser validates its totals. The macOS/iOS-26.6.1 form is:</p>
+<div class="code-wrap"><pre><code>; SPS gate
+sub  w8, wTotalSPS, #17
+and  w8, w8, #0xff
+cmp  w8, #0xf0
+b.lo ok            ; pass iff (total_SPS - 17) &amp; 0xFF &gt;= 0xF0
+                   ;          total_SPS mod 256 in [1, 16]
+
+; PPS gate
+sub  w8, wTotalPPS, #65
+and  w8, w8, #0xff
+cmp  w8, #0xc0
+b.lo ok            ; pass iff (total_PPS - 65) &amp; 0xFF &gt;= 0xC0
+                   ;          total_PPS mod 256 in [1, 64]
+
+; VPS gate: total != 0</code></pre></div>
+<p>The iOS 27 walk-fn encoding of the same idea, from the 24A446 disassembly, is:</p>
+<div class="code-wrap"><pre><code>; SPS:  sub w13, w21, #0x11 ; ubfx #4,#0xc ; cmp #0xffe   ; count mod 256 in [17, 26]
+; VPS:  sub w13, w21, #0x41 ; ubfx #6,#0xa ; cmp #0x3fe   ; count mod 256 in [65, 104]</code></pre></div>
+<p>These instructions never compare the total against a capacity. They compute a residue and check whether it is in a window. Checking <code>(x - k) &amp; 0xFF &gt;= threshold</code> works for the small counts the author expected and for every count 256 higher. The gates trust the earlier caps to have kept the totals small, but the caps bind per-scan totals and two scans add into one accumulator.</p>
+<p>In simple words: <code>0x101 MOD 256 = 1</code>, because 0x101 is 257 in decimal.</p>
+<div class="code-wrap"><pre><code>hvcC contributes   16 SPS                  (capped: fine)
+lhvC contributes  241 SPS in 16 arrays     (per-array &lt;= 16: every check passes)
+                   ----------------
+total             257 SPS                  257 mod 256 = 1
+                                           gate reads &quot;1 SPS: perfectly legal&quot;</code></pre></div>
+<p>Every individual check passes. The sum is a lie the gates cannot see. That is the whole bug in one piece of arithmetic.</p>
+<h3 id="3-6-the-allocations-are-sized-by-the-lie">3.6 The allocations are sized by the lie</h3>
+<p>With the gates satisfied, the parser allocates one staging table per type. The macOS/iOS-26.6.1 form is:</p>
+<div class="code-wrap"><pre><code>alloc_per_type = malloc_type_malloc( (total &amp; 0xFF) × maxLen )
+                 ; VPS table  to ctx+0x1470, count stored at +0x15E8
+                 ; SPS table  to ctx+0x1478, count at +0x15EC
+                 ; PPS table  to ctx+0x1480, count at +0x15F0</code></pre></div>
+<p>The allocation uses the same wrapped count the gate saw, multiplied by the maximum NAL length. With a 257 total, <code>257 &amp; 0xFF = 1</code>, so the SPS table is <code>1 × maxLen</code> bytes. On some builds the VPS allocation uses the full count; that inconsistency is per-build. The iOS 27 walk fn makes the split explicit:</p>
+<div class="code-wrap"><pre><code>; iOS 27.0.1 walk fn, allocations (0x22a9aff7c-0x22a9afff4)
+alloc1 (PPS buf):  mul  w0, w8, w9          ; FULL count × max_len
+alloc2 (SPS buf):  and  w9, w9, #0xFF       ; count &amp; 0xFF, TRUNCATED
+                   mul  w0, w8, w9
+alloc3 (VPS buf):  and  w9, w9, #0xFF       ; count &amp; 0xFF, TRUNCATED
+                   mul  w0, w8, w9
+                   ; all: malloc_type_malloc, type tag 0x0100_0040_7777_4924
+                   ; the typed-malloc lane that lands in the mfm arena</code></pre></div>
+<p>The macOS 27.0 (26A428) form wraps at the bound site instead. The truncation happens on the accumulator itself:</p>
+<div class="code-wrap"><pre><code>; macOS 27.0 (26A428), 0xc3a9c
+ADD  W8, W21, W8, UXTB      ; accumulate the count, then TRUNCATE TO 8 BITS
+CMP  W8, #0x41              ; &quot;total &lt;= 64 PPS?&quot;, asked of the u8 residue
+B.LS ok                     ; a declared 8192 wraps the check to 0: pass</code></pre></div>
+<p>The constant across the builds is that the allocation comes from a file-controlled number whose high bits have been discarded, while the copy pass is about to use a different number.</p>
+<h3 id="3-7-pass-2-a-copy-bounded-by-the-wrong-thing">3.7 Pass 2: a copy bounded by the wrong thing</h3>
+<p>The fill walks the arrays again and moves the NAL bodies into the tables allocated above. There are two phases. Phase 1 fills from hvcC. Phase 2 runs only if an lhvC box exists, which is why control files never crashed. It fills from lhvC, appending after the hvcC entries.</p>
+<p>Here is the SPS fill loop on the macOS build, with the only bounds check in the copy path:</p>
+<div class="code-wrap"><pre><code>; SPS fill (0xC3F98-0xC3FE4), per NAL:
+LDRH W8, [buf1, pos]        ; u16 declared length, from the FILE
+ADD  X1, buf1, pos          ; source
+ADD  X9, pos, W8            ; pos + len
+CMP  X9, len1               ; the ONLY bound: against the SOURCE CFData length
+B.HS walk_fail              ; read-side check: it protects the SOURCE, never the dst
+...
+BL   _memcpy                ; 0xC3FE4, dst = the (count&amp;0xFF)-sized table cursor
+     dst_cursor += len</code></pre></div>
+<p>The <code>CMP</code> is the crux of the bug. The copy verifies that it may <strong>read</strong> <code>len</code> bytes and never verifies that it may <strong>write</strong> them. The destination capacity, <code>(count &amp; 0xFF) × maxLen</code>, appears nowhere in the fill loop. There is no compare, mask, or saturating add. The fill is structurally incapable of knowing how large its destination is.</p>
+<p>Because the pre-scan already validated every entry, the fill inspects no content. lhvC dummy NALs can carry arbitrary bytes, so both the overflow lengths and its payload are chosen by the file.</p>
+<h3 id="3-8-the-append-law">3.8 The append law</h3>
+<p>Phase 2 does not reset the destination cursors. The lhvC append loop continues from wherever the hvcC fill stopped:</p>
+<div class="code-wrap"><pre><code>; lhvC SPS append (macOS IDB, 0xC4128-0xC419C), per NAL:
+LDRH W8, [buf2, pos]        ; u16 declared length
+ADD  X9, pos, W8
+CMP  X9, len2               ; read-side only, again
+B.HS fail
+BL   _memcpy                ; 0xC4168, dst CONTINUES from the hvcC fill cursor
+ADD  dst_cursor, dst_cursor, W8        ; 0xC417C
+STR  W8, [X9], #4           ; 0xC4188, the length-table write; X9 CONTINUES too</code></pre></div>
+<p>hvcC entries fill the table first, and lhvC entries append into the same undersized allocation with the same unbounded cursor. One parse produces one continuous stream of attacker bytes walking forward through the heap.</p>
+<h3 id="3-9-the-march-the-second-writer">3.9 The march: the second writer</h3>
+<p>Alongside every copy, the parser stores each parsed NAL length as a u32 in a length table embedded in the decoder's live wrapper object. I called this the march. It turned out to be more useful than the obvious overflow, and the macOS arbitrary-write chain is built on it.</p>
+<p>The march loop on iOS 18.5, instruction-exact, with all five stamp sites sharing this shape:</p>
+<div class="code-wrap"><pre><code>2237734c4  STR  W8, [X9], #4        ; stamp the u16 length, zero-extended to u32; post-inc
+2237734c8  STR  X9, [SP, var_E8]    ; the cursor is SAVED and persists across arrays
+2237734cc  ADD  W24, W24, #1        ; i++
+2237734d0  LDRH W8, [SP, var_AE]    ; loop bound = the FILE&#x27;s per-array count (u16)
+2237734d4  CMP  W24, W8
+2237734d8  B.CC loop</code></pre></div>
+<p>Four properties of this loop did the work:</p>
+<ol><li><strong>The value is a parsed NAL length.</strong> It is u16 on the wire and zero-extended to u32. Each slot accepts any value in <code>1..65535</code>. Zero is impossible because the pre-scan rejects zero-length NALs, and bits 16-31 stay clear. That produces the value lattice <code>0x0000HHHH_0000LLLL</code>, which enabled the chosen-<code>free()</code> primitive and also capped it.</li><li><strong>The walking pointer is never re-based.</strong> <code>var_E8</code>/<code>var_E0</code> carry the cursor across arrays and from hvcC into lhvC. The 2,887-instruction march-bound verdict on 18.5 says it directly: the march pointer is never re-based between arrays, the loop bound is an input field, and the only nearby guard is the read-side memcpy bound. The iOS 27 walk fn keeps its cursors in stack slots <code>[sp,0x58]</code> for PPS and <code>[sp,0x50]</code> for SPS, shared by the hvcC and lhvC march sites.</li><li><strong>There is no destination capacity check anywhere in the march family.</strong> The loop bound is the file's count, and the destination is a fixed array inside the wrapper.</li><li><strong>Adjacent slots hold adjacent entries' lengths.</strong> A band of values is therefore a ladder of entry lengths, and two adjacent slots compose into one 64-bit cell.</li></ol>
+<p>The three lanes and their table bases, modulo the macOS +0x20 shift:</p>
+<div class="code-wrap"><pre><code>lane A (type 0x20 VPS):  STR W8, [X9],  #4   ; table at wrapper+0x1488  (8 slots)
+lane B (type 0x21 SPS):  STR W8, [X23], #4   ; table at wrapper+0x14A8  (16 slots)
+lane C (type 0x22 PPS):  STR W8, [X9],  #4   ; table at wrapper+0x14E8  (64 slots)</code></pre></div>
+<h3 id="3-10-the-cell-map-where-every-entry-lands">3.10 The cell map: where every entry lands</h3>
+<p>Because the march is continuous, absolute entry number <code>N</code> is the hvcC count plus the lhvC ordinal, and entry <code>N</code>'s length lands at <code>wrapper + table_base + 4·N</code>. The wrapper's own fields live inside lane C's territory. The tables and counts form one continuous stamped region; on iOS 27 the count fields literally are slot zero of the next table.</p>
+<p>Here is the PPS-lane map, verified by live LLDB reads on three platforms:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>entry</th>
+<th>wrapper offset</th>
+<th>field</th>
+<th>what overwriting it does</th>
+</tr></thead><tbody>
+<tr><td>0-63</td><td><code>+0x14E8..+0x15E7</code></td><td>PPS length table (64 slots)</td><td>the design envelope</td></tr>
+<tr><td>64/65/66</td><td><code>+0x15E8/+0x15EC/+0x15F0</code></td><td><strong>VPS/SPS/PPS counts</strong></td><td>drive the build engine's copy loops, a second-order overflow</td></tr>
+<tr><td>67</td><td><code>+0x15F4</code></td><td>mode</td><td>selects the pack-loop prefix variant (3/4/5)</td></tr>
+<tr><td>68</td><td><code>+0x15F8</code></td><td>codec selector / lenSize</td><td>gates the success-path dispatch</td></tr>
+<tr><td><strong>70/71</strong></td><td><strong><code>+0x1600/+0x1604</code></strong></td><td><strong>the packed-buffer pointer</strong></td><td><strong>two file u16s form one 64-bit cell, then passed to <code>free()</code></strong></td></tr>
+<tr><td>72</td><td><code>+0x1608</code></td><td>the cursor (`flags:8 \</td><td>cursor:24`)</td><td>consumed post-fill as a steered offset into decode input</td></tr>
+<tr><td>74</td><td><code>+0x1610</code></td><td>the mutex region</td><td>teardown's <code>pthread_mutex_destroy</code> operand</td></tr>
+<tr><td>198+</td><td>past <code>+0x1800</code></td><td><strong>beyond the wrapper allocation</strong></td><td>the only unbounded lane on iOS 18.5, a heap write</td></tr>
+</tbody></table></div>
+<p>The macOS wrapper is the iOS layout shifted by <code>+0x20</code>: MODE at <code>+0x1614</code>, pack pointer at <code>+0x1620</code>, <code>__sig</code> at <code>+0x1630</code>, the os_unfair lock word at <code>+0x1638</code>, CF teardown slots at <code>+0x4218/+0x4220</code>, and a guard page at <code>+0x10000</code>.</p>
+<h3 id="3-11-the-consumers-what-reads-the-stamps">3.11 The consumers: what reads the stamps</h3>
+<p>A write is only a primitive if something reads it. I found three consumer families.</p>
+<p><strong>The mid-CHB free.</strong> On the success path, the parser's epilogue frees the packed buffer through the pair the march can stamp. The iOS 18.5 runtime site is below:</p>
+<div class="code-wrap"><pre><code>0x223773c48  LDR  X0, [X19, #0x1600]   ; packed_buf, FILE-CONTROLLED after our stamps
+             CBZ  X0, skip
+             BL   _free                ; free(chosen 64-bit value)
+             STR  XZR, [X19, #0x1600]</code></pre></div>
+<p>Entries 70 and 71 are the low and high halves of <code>X0</code>. Two file-chosen u16s become one chosen 64-bit argument to <code>free()</code>. This sink produced <code>free(0x0000BBBB0000AAAA)</code> on day one and the later iOS 18.5 receipts.</p>
+<p><strong>The restamp law.</strong> Immediately after that free, the epilogue allocates a fresh buffer and overwrites the slot:</p>
+<div class="code-wrap"><pre><code>0x223773c48  free([+0x1600])                    ; skipped on the mode-5 error path
+0x223773c70  malloc(Σ + 0x400) to [+0x1600]     ; a REAL pointer replaces the stamp
+             pack loops: per entry, write BE32(len) prefix + memcpy body</code></pre></div>
+<p>On the success path, later consumers therefore see the real pack pointer. The stamp reaches a consumer only when the free aborts mid-CHB. The pack loops have another arithmetic divergence: allocation is <code>Σ(lengths) + 1024</code>, while the loops write <code>Σ(lengths) + 4·count</code>. That is an overhang of exactly <strong><code>4·count - 1024</code> bytes</strong>, every one file-controlled as <code>[BE32 len][payload]</code> records. It is benign while the caps hold <code>4N &lt;= 360 &lt; 0x400</code>, and useful at count 319 when they do not.</p>
+<p><strong>The teardown tree.</strong> When the session dies, <code>Finalize</code> walks the wrapper, and every field the march touched can become an operand:</p>
+<div class="code-wrap"><pre><code>Finalize (AVD+0xbe9fc):
+  lock   mutex at +0x1610
+  state  = [+0x1454]                 ; states {1,2}: full cleanup; 3: skip
+  bfdec:  fclose ×5 ([+0x1f60..0x1f80])
+          free([+0x1600])            ; the stamped pair again
+          free(VPS/SPS/PPS tables)
+  bfe9c:  CFRelease([+0x41f8])       ; CFRelease of a stamped value
+          CFArray walk ([+0x4200])
+  destroy mutex</code></pre></div>
+<p>The mutex operation, byte-exact on iOS 18.5, is:</p>
+<div class="code-wrap"><pre><code>pthread_mutex_destroy:
+  x19 = mutex + 8                    ; the CAS word = wrapper+0x1618
+  ldr  w9, [TSD + 0x18]              ; owner = this thread&#x27;s MACH PORT NAME
+  casa w8=0, w9, [x19]               ; CAS 0 to owner; failure goes to lock_slow
+                                     ; kernel owner validation, -105, corruption abort</code></pre></div>
+<p>That <code>casa</code> explains why a smashed mutex was normally fatal. It also explains the later wedge: the owner is a mach port name, and stamping a live port makes destroy park instead of abort.</p>
+<h3 id="3-12-the-four-build-forms">3.12 The four build forms</h3>
+<p>Every platform expressed the same desync through different arithmetic. Each form was verified in statics on the exact binary.</p>
+<p><strong>Form 1, the two-source count desync (macOS 26.6, iOS 26.6.1).</strong> Allocation comes from one count, <code>(total &amp; 0xFF) × maxLen</code>, while the copy is driven by both boxes' counts. The overflow is everything the fill writes past the wrapped allocation, plus the pack-loop overhang <code>4·count - 1024</code>. Every overflow byte is file-controlled.</p>
+<p><strong>Form 2, the u8 count-wrap at the bound site (macOS 27.0, 26A428).</strong> The lhvC <code>arrayCount</code> is read 16-bit, accumulated 32-bit, and truncated to 8 bits at the check itself (<code>ADD W8,W21,W8,UXTB; CMP #0x41</code>). The copy loops then run at full width. A declared 8192 wraps the check to zero and walks 8192 entries past a scratch sized for the real count.</p>
+<p><strong>Form 3, truncated allocation versus full count (iOS 27.0.1, 24A446).</strong> The walk fn allocates SPS/VPS buffers at <code>(count &amp; 0xFF) × max_len</code> while the march runs the full u16 count. Mod-256 gate windows, SPS <code>[17,26]</code> and VPS <code>[65,104]</code>, are checked before allocation, so the file can satisfy the gate and starve the buffer at once. Its sibling JVT/avcC lane reads counts from header bytes <code>[5]&amp;0x1f</code>, <code>[6]</code>, and <code>[7]</code>, permits 93 entries, shares one table cursor across three array calls, and writes into an 80-slot table. That 13-slot overflow later produced the silent survivable overflow on the real Safari lane.</p>
+<p><strong>Form 4, the input-bounded march (iOS 18.5, 22F76).</strong> No wrap is needed. The caps and gates exist, but the march pointer is never re-based. Count caps bind the inputs; nothing binds the destination. Any file whose total NAL count exceeds the table sizes walks stamps through the wrapper and past its <code>+0x1800</code> allocation end.</p>
+<h3 id="3-13-the-arithmetic-for-three-real-files">3.13 The arithmetic for three real files</h3>
+<p>I could calculate the useful geometries before firing them. These are three examples.</p>
+<p><strong>Shape A, the 257-SPS file used on macOS on day one:</strong></p>
+<div class="code-wrap"><pre><code>hvcC:  16 SPS NALs of 42-43 B each          (caps pass: 16 &lt;= 16)
+lhvC:  16 arrays × ~15 SPS entries = 241    (per-array &lt;= 16: every scan check passes)
+                       --------
+total SPS             = 257
+gate:  (257 - 17) &amp; 0xFF = 240 &gt;= 0xF0       PASS, reads as &quot;1 SPS&quot;
+alloc: (257 &amp; 0xFF) × maxLen = 1 × 42       = 42 bytes
+fill:  16 real hvcC SPS bodies              = 687 bytes
+                         overflow           = 645 bytes, all attacker-chosen
+the max variant (maxLen 4,138): fill 66,223, 62 KB past a 4,138-byte table</code></pre></div>
+<p><strong>The PPS-path 0-click file used against iOS 26.6.1 over WhatsApp:</strong></p>
+<div class="code-wrap"><pre><code>hvcC:  1 SPS, 64 PPS of (9 + pad) bytes each
+lhvC:  193 PPS-type entries
+                       --------
+total PPS             = 64 + 193 = 257, &amp;0xFF = 1
+alloc: 1 × maxPPS                             (one PPS slot&#x27;s worth of heap)
+fill:  64 × maxPPS                            (all 64 hvcC PPS bodies march in)
+overflow ≈ 63 × maxPPS                        ; maxPPS is the size dial:
+       pad 0    to 567 B      pad 64   to 4.6 KB
+       pad 256  to 16.3 KB    pad 1024 to 63.6 KB
+       pad 4096 to 252.6 KB</code></pre></div>
+<p><strong>DST-2, the 319-PPS delivery file at the WhatsApp-legal maximum:</strong></p>
+<div class="code-wrap"><pre><code>total PPS = 64 + 255 = 319, &amp;0xFF = 63       gate: 63 in [1,64], PASS
+alloc: 63 × 510 = 32,130 bytes
+fill/march ≈ 80,000 bytes
+                         overflow = +47,780 bytes, every byte ours
+length-table march: 319 u32 stamps to wrapper+0x14E8 ... +0x19E4
+                    (255 slots past the 64-slot design, over every field above)</code></pre></div>
+<p>The iOS 27 Form-3 twin is the same pattern with different values: VPS total 257 passes <code>(257-65)&amp;0xFF = 0xC0</code>, allocates <code>(257 &amp; 0xFF) × 24 = 24 bytes</code>, and marches <code>257 × 24 B ≈ 6.2 KB</code> past it.</p>
+<h3 id="3-14-apple-s-own-code-has-the-right-pattern-nearby">3.14 Apple's own code has the right pattern nearby</h3>
+<p>Two sibling facts made the root cause clearer:</p>
+<ul><li><strong>CHB0 is safe by construction</strong>: <code>malloc(record_len - 4); memcpy(dst, src, record_len - 4)</code>. Allocation and copy consult the same number.</li><li><strong>CoreMedia's <code>_FigHEVCBridge_CreateHLSfMP4ParsingInfoFromHVCCAndLHVCData</code> parses the same two boxes with the guards AVD lacks</strong>: a 64-bit allocation bound (<code>lsl #3; add #0x10</code> with a real capacity compare) and a per-append capacity check (<code>cmp used, capacity; b.hs error</code> at <code>0x197d88fd8</code>). The guarded pattern exists in Apple's own code, one framework over. AVD was the outlier, not a design choice.</li></ul>
+<h3 id="3-15-the-observation-that-made-exploitation-look-plausible">3.15 The observation that made exploitation look plausible</h3>
+<p>A heap dump after the overflow showed where the bytes landed. With small overflow sizes, they reached a live neighbor; once that neighbor was a CFString with an inline path to VideoToolbox. With anything above roughly 128 bytes, they reached the <strong>allocator's zeroed fresh-page frontier</strong>, the memory from which the session's subsequent allocations would be carved.</p>
+<p>The target iPhone had no MTE. On-device, a sufficiently large overflow could therefore write silently into memory that would later become real objects: attacker-pre-initialized future objects with no detector firing. MTE on my Mac was what made the same behavior visible. That observation drove the next six weeks. The Mac became the microscope, and the phone became the target.</p>
+<p>I named the two initial primitives <strong>Shape A</strong>, the linear heap memcpy overflow with attacker-chosen bytes and a tunable size, and <strong>Shape B</strong>, the in-object march of chosen u32s through decoder state, including the pointer later passed to <code>free()</code>. I did not yet know how many walls were waiting behind them.</p>
+<hr>
+<h2 id="4-the-first-proofs-one-shape-hit-mte-the-other-reached-free-sep-1">4. The first proofs: one shape hit MTE, the other reached <code>free()</code> (Sep 1)</h2>
+<p>My first RCA writeup is dated 2026-09-01 on macOS 26.6.2. That was the day both shapes moved from static analysis to crash evidence.</p>
+<p>I started with Shape A because it was the obvious overflow. <code>poc.mp4</code> had 257 total SPS entries, a <code>1 × 42</code>-byte allocation, and a 687-byte fill, giving a 645-byte overflow. The maximum geometry eventually reached 62 KB. The size ladder became a dial through <code>pps_pad</code>: 567 B, 1.5 KB, 2.5 KB, 4.5 KB, 8.4 KB, 16.3 KB, 32.1 KB, 63.6 KB, 126.6 KB, and 252.6 KB.</p>
+<p>The file produced eleven fresh <code>VTDecoderXPCService</code> <code>.ips</code> reports. All were <code>EXC_GUARD</code> MTE faults in <code>_platform_memmove</code> from the SPS fill site. Control files produced none. The bug was live and file-only, but on this machine it was also guaranteed to die at the first cross-tag granule. Shape A was a crash primitive here, and nothing more.</p>
+<p>Then I tried Shape B. The march writes u32 NAL lengths past the design slots, and ordinals 70/71 form the 64-bit cell at <code>+0x1600/+0x1604</code> that CHB's tail passes to <code>free()</code>:</p>
+<div class="code-wrap"><pre><code>ldr x0, [x19, #0x1600]; cbz x0, skip; bl _free; str xzr, [x19, #0x1600]</code></pre></div>
+<p>I built a file whose lhvC ordinals 70 and 71 carried lengths <code>0xAAAA</code> and <code>0xBBBB</code>. I inflated the SPS allocation to <code>16 × 0xBBBB</code> so the append walk would survive long enough to reach the free. The corpse came back with exactly the value I had chosen:</p>
+<div class="code-wrap"><pre><code>EXC_BAD_ACCESS KERN_INVALID_ADDRESS at 0x0000bbbb0000aaa0
+libsystem_malloc free() internals &lt;- AppleVideoDecoder+0xC46A8
+asi: &quot;BUG IN CLIENT OF LIBMALLOC: pointer being freed was not valid&quot;</code></pre></div>
+<p><code>0x0000bbbb0000aaa0</code> is <code>free()</code>'s chunk-header probe at <code>ptr - 0x10</code> for <code>0x0000BBBB0000AAAA</code>. The pointer was assembled byte-exact from two u16 NAL lengths in my file. Because the march never left the wrapper allocation, this path was blind to MTE. At this point I thought I could pass on the MTE fight.</p>
+<p>The same day killed two other ideas:</p>
+<ul><li><strong>The double-free route died on process behavior.</strong> Every crashing session got a fresh launchd-spawned XPC instance, so the same wrapper never saw a second parse. The process model was part of the attack surface, whether I liked it or not.</li><li><strong>The serialize-walk route died on arithmetic.</strong> Reaching the free needed at least 257 counted units. Avoiding the <code>+0x1600</code> pair capped the appendable count at 156. <strong>156 &lt; 257</strong>, so the free gate was structurally unpassable on that shape. The constructible lattice <code>0x0000HHHH0000LLLL</code>, with bits 16-31 clear, also excluded every real heap address. I could choose a value to free, but not make it a valid heap pointer. That proof later transferred to iOS at instruction level.</li></ul>
+<p>The Step-2 and Step-3 runs that afternoon mapped the product path. Finder thumbnails through <code>qlmanage</code> ran the full session pipeline, config parse included, with roughly seven session attempts per thumbnail. Multi-track files worked. The honest result for that day was <strong>1-click DoS on macOS, self-healing, no RCE</strong>. The decisive next test was iOS, where the consumers did not have MTE.</p>
+<p>Before moving there, I wrote down the exploitation doctrine. I adopted the FORCEDENTRY approach from CVE-2021-30860: <strong>do not forge pointers and do not fight PAC; corrupt lengths, counts, and cursors so the decoder's own loops perform the addressing from still-valid pointers.</strong> The question was not "how do I leak an address?" but "which lengths and cursors in the corrupted region feed decoder-side copies?" That doctrine stayed in force until the end. It eventually bent into leak-and-plant, but it never broke.</p>
+<hr>
+<h2 id="5-getting-the-file-onto-a-phone-from-a-one-second-kill-to-a-dark-grey-thumbnail-aug-30-sep-5">5. Getting the file onto a phone: from a one-second kill to a dark-grey thumbnail (Aug 30 - Sep 5)</h2>
+<p>The next device was an iPhone 16 Pro, followed by a friend's iPhone 14 Pro Max as the delivery rig. Both ran stock iOS 26.6.1 (23G83). For WhatsApp delivery I used a custom sender and payload server because I controlled both ends of the test.</p>
+<p>The first weapon was <code>v3_pps_small.mp4</code>, the single-SPS PPS-path geometry. I chose that shape partly because the server-side download-kill reacted to the multi-SPS hvcC form, while the PPS path passed every channel I tested. On the afternoon of 2026-09-01 it killed <code>videocodecd</code> one second after delivery, hands-off.</p>
+<p>Then the failure became more interesting than the initial kill. Five videocodecd corpses followed, with a JetsamEvent and a <code>mediaplaybackd</code> cascade. The system preview generator, <code>assetimagegenerator</code>, retried image generation. Each retry opened a decode session, and each session died the same way. One message had produced a sustained media-stack DoS. The armed message also re-ignited when the chat was re-rendered, producing another corpse 27 minutes after I thought the round had wound down.</p>
+<p>WhatsApp itself survived every time because the decode was out-of-process over XPC through <code>dssxpc</code>/figXPC. That receipt killed the old assumption that this plugin path ran in-process on iOS.</p>
+<p>I measured the click model channel by channel:</p>
+<ul><li><strong>Video was zero-click</strong> when it auto-downloaded from a saved contact and the receipt-time preview pipeline decoded it.</li><li><strong>Document delivery was one-click</strong>: a 3-minute-43-second silent window, then a crash about 13 seconds after the tap.</li><li><strong>Zip delivery was two-click.</strong></li><li>Download was not decode. A backgrounded chat only downloaded. Opening after boot rendered the backlog. Roughly 70 identical files tripped a render throttle, and fresh hashes restored rendering.</li></ul>
+<p>The exact no-tap condition was proven live on the evening of <strong>09-01</strong> and again the following afternoon: the message arrived while the conversation was displayed, and download, render, decode, and overflow followed without interaction. I watched it happen.</p>
+<p>The "too many PPS" gate took three models to understand. I first treated it as a cumulative per-daemon counter, then added reset conditions, and finally measured it during the one-click sessions as a <strong>hard per-file cap of 319 total PPS</strong>. WhatsApp's client sniffing rejected 336, and 319 was the legal maximum geometry on any daemon state. Rejected attempts still fed a per-daemon counter for the reject path, but the deliverable geometry was bounded by the file. Each model change came from a controlled matrix rather than from reading more logs and hoping.</p>
+<p>Shape B also worked on the phone: <code>free(0xbbbb0000aaaa)</code> fired twice, with ordinals 70/71 assembling the pointer exactly as on macOS. This time there was no MTE.</p>
+
+<figure class="video-figure" id="insta-demo">
+  <video controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="insta-kill-daemon.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <figcaption>Instagram on the same phone, after the WhatsApp weapon fires. Reels never decode: the system decode daemon is dead, and the playback daemon died in the cascade and does not respawn without a reboot.</figcaption>
+</figure>
+
+<h3 id="5-1-ten-ways-the-same-file-family-died">5.1 Ten ways the same file family died</h3>
+<p>I binary-searched the overflow size lanes in the FBI series: window-from-0 at about 98 KB selected FINALIZE, from-64 at about 73 KB selected MID-COPY, and from-240 at about 3 KB selected teardown. That produced ten file-geometry-selected crash classes:</p>
+<ol><li>teardown abort <code>free(0x100000001)</code>, the <code>(1&lt;&lt;32)|1</code> composite</li><li>controlled free through Shape B</li><li><code>mfm_free</code> PAC failure at a stable adjacent chunk (<code>0xdac11e30</code>, three deterministic times)</li><li><code>VADecodeFrame</code> NULL+0x18, count-geometry and not value-steerable; every dummy faulted at <code>0x1a</code></li><li>WhatsApp <code>dispatch_once</code> freeze on the document lane, 4/4</li><li>fill SIGBUS</li><li>unfair-lock finalize, where a huge overflow makes header build fail with -4 and Finalize runs on the corrupted object, proving consumption of attacker bytes</li><li>ThumbnailsAgent wedge, silent persistent system-daemon corruption with a kernel "stuck process" receipt</li><li>MID-COPY destination corruption</li><li>teardown after a silent copy, where the write landed and the process died later</li></ol>
+<p>Class 9 carried the era. The overflow overwrote the copy's own destination pointer while the copy was still running. Later records then landed wherever the composite pointer said. I changed one stamp per boot and got this steering map:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>stamp</th>
+<th>result</th>
+</tr></thead><tbody>
+<tr><td><code>0xA1B2C3D4E5F6</code></td><td>instant kill</td></tr>
+<tr><td><code>0x12345000</code></td><td>fault at <code>0x0d43d84000</code>, an unmapped composite</td></tr>
+<tr><td><code>0x22345000</code></td><td>silent copy into mapped memory, then teardown abort</td></tr>
+<tr><td><code>0x12346000</code></td><td>fully silent: write landed, teardown passed, no corpse</td></tr>
+<tr><td><code>0x10346000</code></td><td>fault at <code>0x793d8c000</code>; <code>x0(dst)=0x793d8bff1</code>, so <code>dst = composite - 0xf</code></td></tr>
+</tbody></table></div>
+<p>The composite law held across four boots: the original low bits survived, the stamp supplied high bytes, and <code>dst_corrupted = original_dst_page + 0xFFF1</code>. I then used the write itself as a heap mapper, walking stamps through the address space and classifying each result as fault or silent. The map was <code>0x10_</code> unmapped, <code>0x11_</code> mapped, <code>0x12_</code> mapped and fully silent, and <code>0x13_</code> mapped. That gave a roughly <strong>48 MB contiguous silent-write window</strong>.</p>
+<p>RUN10, AIM-1R, was the receipt I still think about. The payload was a sequence of repeating 32-byte crafted objects with <code>F28PWNT0</code> magic, a self-pointer, a length, and refcount 2. The copy was silent. Then the chat bubble rendered a <strong>dark-grey thumbnail</strong>. The decoder had produced a frame from my corrupted state. Attacker-authored objects were living in a daemon heap after message receipt, and I could see the effect on the screen.</p>
+<h3 id="5-2-what-consumed-the-corrupted-bytes">5.2 What consumed the corrupted bytes</h3>
+<p>A deep-RE pass mapped the post-overflow data path. The packed buffer flowed into <code>parseHevcSps_ConsumePackedBuf</code>, which allocated the SPS and PPS arenas: 16 entries with a 23,176-byte stride and 64 entries with a 9,856-byte stride. It copied my raw NAL bodies into arena slots keyed by Golomb-decoded ids. The gates were <code>sps_id &lt; 0x10</code>, <code>pps_id &lt; 0x40</code>, and <code>num_ref_idx</code> bounded by an SPS field I also controlled. The decode-time consumer was <code>VADecodeFrame</code>'s table-search walk, the <code>LDRSB [entries + 28·idx + 0x1a]</code> site.</p>
+<p>That map forced a correction. All five "deterministic DoS" kills had been an artifact of my own carriers. The dummy NAL bodies had no valid id-matched SPS+PPS pair, so <code>parseHevcSps(): cannot find PPS</code> returned error 305, the walk tables stayed empty, and the NULL+0x1a read followed. A valid pair populated the walk from my bits. The kill was real; my mechanism story had been wrong. The fix was E6a, a positive control built from the base video's own valid parameter sets, followed by E6b, a cursor-injection design using one corrupted length-table entry to shift the walk cursor.</p>
+<p>I also designed three rungs that never fired but are worth keeping because each had a concrete test:</p>
+<ul><li><strong>On-demand leak:</strong> a mode-4 carrier whose final NALU length moved the cursor past <code>buf_end</code>, causing the daemon to print <code>&quot;NALU too big! nal_ptr:%p buf_end:%p&quot;</code> to syslog. That was a packed-buffer address leak for one decode. The run-book paired it with the StartSession <code>session: 0x...</code> DerivedStorage-address print, giving two log-line leaks.</li><li><strong>Lane-1 over-release:</strong> stamp a huge count into the <code>DS+0x4200</code>-family release surface so teardown's <code>CFArrayGetCount</code> walk over-releases, causing a refcount underflow and a UAF on the C++ side.</li><li><strong>Reclaim probe:</strong> a normal-geometry file sized to the freed chunk's class.</li></ul>
+<h3 id="5-3-what-that-week-did-and-did-not-prove">5.3 What that week did and did not prove</h3>
+<p>I indexed the primitives as P1 through P8:</p>
+<ul><li>P1: silent heap write with daemon survival and continued decoding. MAPALL5 made StartSession succeed, kept the daemon alive, and decoded the video.</li><li>P2: arbitrary write size from 630 B to 62 KB.</li><li>P3: crafted-object plant.</li><li>P4: consuming deref.</li><li>P5: calibration, with the daemon logging my stream bytes as DerivedStorage fields such as <code>naluLengthSize=6</code> and <code>encryptionScheme=58</code>.</li><li>P6: march control over counts, mode, and <code>+0x1600</code>.</li><li>P7: controlled free.</li><li>P8: aimed silent write.</li></ul>
+<p>I mapped four RCE paths in detail. PATH A was the VT client fallback: make a live daemon answer WhatsApp's codec-selection query incorrectly so VideoToolbox constructs the decoder in-process inside WhatsApp. The mechanism was proven to exist during the night of 09-03, when a -12908 selection failure made WhatsApp run <code>AVDRegister()</code> in-process 19 ms later. I could not manufacture that trigger on demand: six kills, zero fallbacks. PATH B was WhatsApp's own FNF player. PATH C was the WARP video-call peer, with the chain from an attacker-placed Pixel call through <code>WARP_VTVideoDecoder_decoderLoop</code>, VPS/SPS/PPS extraction, <code>CMVideoFormatDescriptionCreateFromHEVCParameterSets</code>, and in-process session creation cross-referenced in the WhatsApp IDB. PATH D was the QuickLook document-render window.</p>
+<p>The final report of that era was <strong>ARW NOT ACHIEVED</strong>. The writes were blind and there was no leak. I also retracted the Σ-steering idea that the pack-allocation arithmetic itself supplied an out-of-allocation write-what-where. Statics showed <code>pack alloc = Σ + 0x400</code>, always at least the writes. The real primitive was the staging overrun into adjacent heap.</p>
+<p>The terminal primitive was <strong>arbitrary <code>free()</code> with an attacker-composed 64-bit argument</strong>, value-tracked across three distinct values and reproducible every daemon generation. It was terminal because the value lattice could not name a heap address and both parser exits funneled into the same fatal cleanup.</p>
+<p>On the afternoon of 09-02 I pivoted the goal to the in-WA lane: execute the overflow inside WhatsApp, which was plain arm64 with no PAC and verified <code>cpusubtype=0</code>, then read <code>ChatStorage.sqlite</code>. That path needed no sandbox escape. It was the right pivot. It also never fired because the fallback window stayed narrow. It defined the next month anyway.</p>
+<hr>
+<h2 id="6-the-next-problem-was-survival-six-walls-a-magic-word-and-a-wedge-sep-1-10">6. The next problem was survival: six walls, a magic word, and a wedge (Sep 1-10)</h2>
+<p>With a write primitive in hand, the question changed. A dead daemon could not perform a second decode, and every interesting consumer ran after the parse. Most of the next arc happened on the Mac bench and the 16 Pro, one logged take at a time. I was no longer asking whether the file could corrupt memory. I was trying to make the process survive its own corruption long enough for the corruption to matter.</p>
+<h3 id="wall-1-the-march-ran-off-the-arena">Wall 1: the march ran off the arena</h3>
+<p>A 48 KB march could run off the arena edge. That was not a parser bug but a placement property. On suitable daemons the march fit in mapped heap. Placement depended on heap state, not on file bytes.</p>
+<h3 id="wall-2-the-success-path-freed-my-smashed-pointer">Wall 2: the success path freed my smashed pointer</h3>
+<p>The success path freed <code>+0x1600</code>, so a normal march ended in a malloc abort. I closed that with <strong>mode 5</strong>: any mode value outside {1,2,4} returned error -12910 and skipped the free. A surgical one-entry change moved the death past the free site, which proved the mechanism on-device.</p>
+<h3 id="wall-3-teardown-had-sixteen-more-frees">Wall 3: teardown had sixteen more frees</h3>
+<p><code>_ReleaseHeaderBufferAndCloseFileIO</code> freed another set of slots during teardown. I closed that with <strong>state 3</strong>. CleanUp only ran for states {1,2}, while the error path left state 3 and skipped it entirely.</p>
+<h3 id="wall-4-my-early-survivals-had-never-written-anything">Wall 4: my early "survivals" had never written anything</h3>
+<p>I tried stopping the walk early with an oversized stop entry and defusing slots with zero-length NALs. Both approaches appeared to survive. Then the disassembly killed the whole lane.</p>
+<p>CHB pre-scanned every declared entry before allocation or fill. A zero-length entry returned -4 in the pre-scan. A stop entry pushed the pre-scan cursor past the box and also returned -4. Every one of those fires was vacuous: zero writes had happened. Because the pre-scan and fill shared cursor arithmetic, walk-stop survival was structurally impossible.</p>
+<p>I retracted the result in full. The survival I had celebrated was harmless rejection.</p>
+<h3 id="wall-5-the-mutex-knew-when-i-was-lying">Wall 5: the mutex knew when I was lying</h3>
+<p>Teardown's <code>pthread_mutex_destroy</code> consumed my corrupted word and aborted in <code>_os_unfair_lock_corruption_abort</code>. This wall took the longest and taught me the most.</p>
+<p>The first step was calibration. A three-point curve was deterministic 4/4 using message content alone: stamp length 1 gave abort cause 0, <code>0x10</code> gave 16, and <code>0x41</code> gave 64. The abort cause echoed my NAL length.</p>
+<p>Then I measured the owner encoding. The lock word was <strong>bit0 NOWAITERS plus bits 1-31 OWNER</strong>, and the owner was the owning thread's <strong>mach port name</strong>. A watchpoint during a benign decode showed the destroy thread's word <code>0x3203</code> matching <code>mach_thread_self()</code> on that same thread. The main decode thread's port was <strong>259 = 0x103</strong>, stable across instances.</p>
+<p>The kernel resolved the owner from the port name. <code>-105 EOWNERDEAD</code> led to the corruption abort. <code>-0x3c</code> led to a quiet give-up branch where <code>lock_slow</code> returned without aborting or parking. The friend's rig found that independently: small odd values survived because the computed expected owner did not equal the word, so the wait was simply refused.</p>
+<p>That turned the wall into a survival mechanism. <strong>Stamp a live non-destroying thread's port into the lock word, and destroy parks forever in <code>__ulock_wait2</code>.</strong> There is no corpse, the service stays alive with the same PID, and the smeared object remains in place.</p>
+<p>I built <code>v3_wedge3.mp4</code> with a 259-byte spray NAL so a single u16 length literally equaled the port number. When I fired it, the teardown thread parked. The service stayed alive and answered further decodes with thumbnails rendered on the smeared arena. That was the first ZeroFrame fire that met the survival bar.</p>
+<h3 id="wall-6-even-a-survivor-eventually-has-to-tear-down">Wall 6: even a survivor eventually has to tear down</h3>
+<p>Two answers came out of the statics.</p>
+<p>The first was the <strong>sig==0 immortal wrapper</strong>. The wrapper was a CoreFoundation object whose <code>cfinfo</code> word at <code>+0x08</code> carried a signature in bits 44-63. <code>__CFRelease</code> dispatched on it:</p>
+<ul><li>sig==1 took the normal path with a PAC-signed refcount, and blind changes hit <code>brk #0xc470</code>.</li><li><strong>sig==0 returned immediately</strong>, with no decrement, deallocation, PAC check, or class deref. Finalize never ran, so the mutex was never read.</li><li>sig&gt;=2 decremented only the signature field through CAS.</li></ul>
+<p>There was a second useful detail: <code>_CFRetain</code> skipped its ISA PAC check when <code>(ISA &amp; PAC-mask)==0</code>, then tail-called into the same no-op. An all-zero wrapper header therefore survived both CF entry points. That led to the zero-march construction: make every payload byte <code>0x00</code>, and any crossing of the wrapper at an 8-aligned offset became survivable without address knowledge. It later died for placement reasons, but the analysis itself held.</p>
+<p>The second answer was the wedge plus null slots, which is what the macOS work actually used.</p>
+<h3 id="6-1-the-placement-war">6.1 The placement war</h3>
+<p>The zero march needed to cross the wrapper. Nine device rounds explained why it would not.</p>
+<p>First, <strong>size classes lived in separate heap regions</strong>. A 32 KB-class march could never cross an 8 KB-class wrapper. Two region-top faults at different addresses proved the segregation. The crossing instrument became RCS2, an 8 KB-class march that provably walked and steered. Its wall-signature corpse became the oracle for later rounds.</p>
+<p>The groom mechanism was real: a completing walk freed all three 8 KB scratches in ascending order, leaving the LIFO head at the highest hole. Then the friend's 18.5 rig measured the decisive fact: <strong>the wrapper was the first allocation of its own fresh 128 KB region, gigabytes from the scratch region, and a second session in the same daemon reused the wrapper</strong>. The same address survived across five sessions. There was one wrapper per daemon, and the wrapper_B I had been trying to place never existed. The groom lane was closed.</p>
+<p>The one crossing that physically existed was <strong>in-region sibling crossing</strong>. The three per-type scratches allocated back-to-back before the walk. With all three the same size, the SPS march crossed the PPS scratch window at a computable offset. That depended on AVD call order, not on an allocator trick.</p>
+<p>I proved it at memory level on the Mac by finding a 16-byte marker in a 226 MB scan in 2.1 seconds. It was the only nonzero byte in its window, which distinguished a pure march copy from a file-source copy. The phone confirmed the same reach through its corpse signature. Then the Tansy oracle audit killed the consumers: both CHB exits died before any picture-level consumer ran. The march wrote, but nothing useful read the result.</p>
+<h3 id="6-2-what-the-m4-bench-let-me-measure">6.2 What the M4 bench let me measure</h3>
+<p>With the wedge working, the SIP-off M4 bench became a laboratory. Across takes 1-47 I measured the wrapper exactly: <code>malloc</code> size 0x5000 in a 64 KB region, a <strong>PROT_NONE guard at +0x10000</strong>, and first allocation of a fresh region.</p>
+<p>The u8 residue gate accepted deep lhvC counts only when <code>N mod 256</code> was in <code>{0} ∪ [192,255]</code>. <strong>N=2815 worked</strong>, leaving u8=63. A parked thread gave a deterministic wrapper locator: read the parked frame, find the mutex at W+0x1630, and derive W.</p>
+<p>The read primitive became the <strong>guard-fault oracle</strong>. With N &gt; 10878, the march walked to the region end and took SIGBUS at +0x10000. Then <strong><code>far - 0x10000 = wrapper base</code></strong>, measured seven times across instances. It was an ASLR disclosure that cost one daemon.</p>
+<p>I decoded teardown order as CF-releases at <code>W+0x4218/+0x4220</code>, then the mode-gated frees, then the mutex park. The survivable window followed: the brush could cover <code>+0x1608..+0x4213</code>, the CF slots had to remain untouched, and the maximum residue-valid N in that window was 2815.</p>
+<p>That produced the aimed-survive receipt. A brush of roughly 11.5 KB of chosen u32s crossed the wrapper, and the service stayed alive for more than five minutes with the brush in place. It died only to idle-reap after its client went away. One file had two writers: Write-1 put bytes into the CF arena, and Write-2 brushed chosen u32s through decoder state.</p>
+<p>I froze the status honestly at that point: 0-click kill was proven; chosen u16 writes with a live process were proven on M4; wrapper-base disclosure through guard FAR was proven but destructive; a content-returning read was not proven; writing a real 64-bit pointer to an arbitrary address was not proven.</p>
+<h3 id="6-3-m5-a-cursor-not-a-read">6.3 M5: a cursor, not a read</h3>
+<p>The last milestone in that pack was the reconfig cursor. DecodeFrame's reconfiguration path called CHB and <strong>ignored its return code</strong>, then loaded the brushed <code>+0x1608</code> as a 24-bit cursor into the decode input.</p>
+<p>I first mapped the probe path: the CanAccept chain, ten compares, and the verdict funnel. A structural rule emerged: any march of at least 71 entries free-aborted in the probe CHB. The brush therefore had to exist on the live session wrapper already, and entry-2 had to be clean.</p>
+<p>The first probe CHB success was traced end-to-end with a clean 64-PPS entry. The parser accepted it, the compare set rejected it, the session was recreated, and the service stayed alive. The intended construction was entry-1 brushing and surviving, then entry-2 differing through a <code>pasp</code> tweak so the descriptions were unequal while the parse remained identical. Reconfiguration would call CHB, ignore its error, and consume the brushed cursor at <code>0xc0f78</code>.</p>
+<p>A cursor was not a load. M5 stayed mapped rather than cashed. It did teach the two-stsd delivery grammar and its builder rules: <code>stsc</code>/<code>stco</code> sizes had to be recomputed or AVFoundation rejected the file, and NAL length prefixes had to equal NAL lengths. The iOS 27 work needed both lessons later.</p>
+<hr>
+<h2 id="7-the-18-5-detour-an-emulator-five-byte-identical-deliveries-and-a-structural-dead-end-sep-6-25">7. The 18.5 detour: an emulator, five byte-identical deliveries, and a structural dead end (Sep 6-25)</h2>
+<p>The next device was an iPhone 11 on iOS 18.5 (22F76), jailbroken with Dopamine/roothide, plus an iPhone 13 Pro as a lab device. On this build AVD was a standalone <code>/System/Library/VideoDecoders/AVD.videodecoder</code>. I pulled the dyld subcaches over USB-SSH and found the richest free-site set of any build, including the error-path <code>+0x1600</code> free missing on 26.6.1.</p>
+<p>The first corpse came on the morning of 09-07 and reproduced 2/2 through my own MediaInbox app. I had built that app as a WhatsApp stand-in under the rule that everything had to remain file-only and WhatsApp-shaped. If the work drifted into a debugger-only primitive with no relationship to WhatsApp delivery, it would not answer the actual research question.</p>
+<p>The stack was the receipt:</p>
+<div class="code-wrap"><pre><code>POINTER_BEING_FREED &lt;- CreateHeaderBuffer &lt;- StartSession
+&lt;- VTDecompressionSessionCreateWithOptions &lt;- figXPC</code></pre></div>
+<p>The decode ran in the daemon over XPC from an app-side reader.</p>
+<p>The follow-up sweep corrected my first interpretation. The <code>+0x1470</code> free argument was a parser-internal composite, <code>index&lt;&lt;32|count</code>, always <code>0x100000001</code>, not attacker bytes. The attacker-controlled pair was 70/71 at <code>+0x1600</code>. Both lanes aborted, but only one was mine.</p>
+<h3 id="7-1-i-stopped-using-hardware-for-exploration">7.1 I stopped using hardware for exploration</h3>
+<p>Before more hardware fires, I built a Unicorn harness that executed the march function instruction by instruction. I mapped the thin Mach-O, stubbed import thunks through fake pages hooked in Python, entered after <code>pacibsp</code> because Unicorn could not execute PAC, preloaded the stack frame with real box bytes, and hooked <code>free</code>, <code>malloc</code>, <code>memcpy</code>, and the stack guard.</p>
+<p>The emulator proved <code>free(0x1234_00008BA7)</code> and <code>free(0x1617_00001415)</code> at instruction level. It explained every historical malloc-abort corpse as the sink consuming a garbage 70/71 pair. It also found the trick that made weapons clean: an inflated entry length automatically inflated maxPPS, growing the table allocation to roughly 2.2 MB so fills landed inside a clean allocation and the smear disappeared.</p>
+<p>At fifty iterations a minute, the hardware runs became receipt collection rather than exploration.</p>
+<h3 id="7-2-the-delivery-rules-were-paid-for-in-reboots">7.2 The delivery rules were paid for in reboots</h3>
+<p>The respawn-race bug was the first hard measurement lesson. Forty-six-second liveness polls were reading relaunched daemons as survivors. I switched to PID tracking, and every earlier "survived" verdict became suspect.</p>
+<p>The wedge rule was one malformed round-trip per app identity per boot. It persisted across userspace reboots and cleared only with a full reboot. The corpse quota meant only a boot's early kills wrote <code>.ips</code> files. Routing between <code>videocodecd</code>, software and vulnerable, and <code>mediaplaybackd</code>, hardware and immune, was mediaserverd's learned preference. A fresh reboot and fresh install bought one or two daemon-routed decodes before hardware locking returned. Silent fires did not spend that window.</p>
+<p>Setting <code>CS_DEBUGGED</code> through <code>jbctl proc_set_debugged</code> before attach opened the live LLDB lane through the EXC_GUARD wall that had made the daemon un-debuggable.</p>
+<h3 id="7-3-september-21-chosen-values-reaching-free">7.3 September 21: chosen values reaching <code>free()</code></h3>
+<p>From Safari WebContent on the phone, I got three kills across three boots with two chosen values: <code>free(0x0000161700001415)</code> twice and <code>free(0x0000414100004141)</code> once. Live LLDB reads at the CreateHeaderBuffer stop showed the wrapper slots byte-exact: slots 68/70/71/72 were <code>4 / 0x1415 / 0x1617 / 0x18</code>.</p>
+<p>The slot law was <code>slot = hvcC_PPS_count + lhvC_index</code>. The gate value had to be in {1,2,4}. Entries #0/1/2 and #10 had to stay len-1 or counts and mutex corruption killed the path first. A clean SPS id-0 was mandatory or WebKit's demuxer rejected the file client-side.</p>
+<p>Four days later I downgraded my own headline claim on scope review. This was not write-what-where. It was an <strong>arbitrary-value stamp into fixed slots, plus an arbitrary-argument <code>free()</code></strong>. There was no address control. The corrected name went into every later document with a date. If a writeup cannot survive its own scope review, it is not a writeup.</p>
+<h3 id="7-4-the-whatsapp-lane-arrived-byte-for-byte">7.4 The WhatsApp lane arrived byte-for-byte</h3>
+<p>The custom sender delivered weapons over a real WhatsApp wire with byte-verbatim receipts five times over. <code>videocodecd</code> spawned per receipt and decoded my exact bytes. A busy-loop sender plus a mid-flow attach produced <strong>272 StartSession and 118 walk captures on genuine receipt decodes in one evening</strong>.</p>
+<p>The thumbnail render/no-render differential became a remote, zero-click, repeatable validation oracle. The WhatsApp binary census settled the lane's meaning: 149 MB and zero <code>hvcC</code>/<code>lhvC</code> strings. The client handed the whole file to AVURLAsset, and the normalization I had been measuring was AVFoundation re-deriving parameter sets. Lab lane and target lane shared the same gate code.</p>
+<p>The walls each got a rule and a receipt. The reader validated declared NAL lengths against sample size, rejecting Σ-exploders 4/4. In-band Σ equaled pack Σ by construction, so the desync class was lhvC-exclusive. Declared lengths had to fit the box. lhvC was pinned at 116 bytes on the delivering geometry, leaving a total knob ceiling of about 36 bytes and making F02M's lying <code>stsz</code> essentially the only delivering divergence shape. FakePack was dead. Count-overflow was dead by caps. Identical bytes never re-decoded, so every probe needed a fresh MD5. A token TTL silently killed three scripted runs. Three WhatsApp hangs were eventually traced to my own frozen-trace zombies rather than weapon bytes.</p>
+<h3 id="7-5-the-route-closed-for-a-structural-reason">7.5 The route closed for a structural reason</h3>
+<p>October 1-3 produced the Unified Law:</p>
+<blockquote><p>On iOS 18.5, valid streams route to the hardware decoder, so the software parse, CHB, and every write lane in it never execute. Broken streams route to the software fallback, so the writes run but decode fails, and the crash lands in failure-path scaffolding before any consumer. The write engine and the consumers are mutually exclusive by construction.</p></blockquote>
+<p>The write-surface master map confirmed the one unbounded lane: the wrapper was 0x1800 bytes, so lane C entry 198+ marched past the allocation. The march-bound verdict, based on a 2,887-instruction disassembly, statically pre-validated it: the march pointer was never re-based between arrays, the loop bound was a file field, and the only guard was read-side.</p>
+<p>I named the P-array neighbor target and closed every remaining external-paste candidate: slice-RPS, the 100M-router, EPB, and D5500. The 18.5 work ended with 0-click verbatim delivery, chosen-value stamp, chosen free, DoS, and a crash oracle, all receipted and graded. The route was closed. Moving on beat mourning.</p>
+<hr>
+<h2 id="8-macos-27-the-allocator-gave-me-the-write-i-had-been-looking-for-sep-25-oct-2">8. macOS 27: the allocator gave me the write I had been looking for (Sep 25 - Oct 2)</h2>
+<p>This is the chapter the title promised. Everything before it was cartography. On macOS 27 the count-wrap, the allocator, and nine days of geometry rules became an actual arbitrary write: file-only, slide-independent, and receipted five independent times.</p>
+<p>Two machines mattered. My M5 Pro enforced MTE and became the wall-measurement rig. The friend's M4 had no MTE hardware and became the receipt rig. I owe that machine a drink.</p>
+<h3 id="8-1-the-lane-opened-then-hit-two-gates">8.1 The lane opened, then hit two gates</h3>
+<p>The bug was live on this build. One corpse receipted the chain: <code>memmove &lt;- AVD+0x18e0</code>, the FILL2 append, from SCAN2 wrapping 257 to u8 1, into a tiny scratch and then OOB. This was Form 2: the bound check consulted the truncated residue, the copy loops ran at full width, and a declared 8192 wrapped the check to zero while the copy walked 8192 entries past a scratch sized for the real count.</p>
+<p>The fix that took longest to find and saved the most time later was the lhvC layout. AVD wanted the short 6-byte header with <code>numOfArrays</code> at byte 5, not the 22-byte hvcC header shape. With the wrong shape the fill never ran and I learned only that nothing happened. With the right shape, <code>v6.mp4</code> became the smash chassis every later weapon byte-patched.</p>
+<p>Two gates appeared on the same day.</p>
+<p><strong>WebKit stripped or rejected lhvC before XPC on macOS.</strong> Safari's zero-click thumbnail lane, <code>&lt;video preload=&quot;metadata&quot; src=...#t=0.1&gt;</code>, was live as a delivery door. I receipted pure-Safari delivery through WebKit to the system service using MTE as a tripwire: when delivery succeeded on the M5, the system service died at the fill with an MTE fault, and that corpse was itself the delivery receipt. But the count-wrap weapon rode an lhvC box, and WebKit's pre-XPC handling gated it. The write choreography therefore ran through <code>avconvert</code>/<code>qlmanage</code> with one click. The survival shape ran through Safari five-for-five with zero corpses. The pure-zero-click write on macOS remained receipted-but-gated, and I never unified the two before the later re-verification closed the door.</p>
+<p><strong>MTE on the M5 killed every linear-append smash, 12 for 12.</strong> The first cross-tag granule was fatal. Live work needed M4-class hardware: no MTE subsystem, <code>vm.mte</code> sysctls at zero, and SIP on but irrelevant because the bug was file-only.</p>
+<h3 id="8-2-i-tried-not-to-fight-mte-and-one-route-worked">8.2 I tried not to fight MTE, and one route worked</h3>
+<p>Before conceding the M5, I spent a night on the MTE-defeat routes.</p>
+<p><strong>Route A was ptrace soft-mode.</strong> A kernel string, "Disabled MTE soft mode because process was ptraced," offered hope. The test killed it: hardened-heap MTE was synchronous and ptrace-proof. There was a useful side effect. Under trace, the MTE fault stopped in the debugger instead of killing, leaving full register, tag, and address state readable at the faulting instruction. That was better than a corpse.</p>
+<p><strong>Route B was a TCO gadget.</strong> I wrote <code>msr TCO,#1</code> into dead space in AVD under LLDB and added a breakpoint-command redirect. It was built and verified, but I refused to fire it. My own rule was the doctrine: if it only works with the debugger, it is not file-only.</p>
+<p><strong>Route C was entitlement stripping, and it worked.</strong> Hardened-heap MTE was driven by one entitlement, <code>com.apple.security.hardened-process.hardened-heap</code>. The kernel read exactly that key, which I verified in kernel strings.</p>
+<p>The resulting rig took some launchd education. I copied <code>VTDecoderXPCService.xpc</code> to <code>/tmp</code>, stripped the hardened-heap entitlements while keeping codec-registry, proreshw, and library-validation, and re-signed ad-hoc. I installed the copy at <code>/Library/XPCServices/</code> and used <code>launchctl bootstrap gui/501 &lt;bundle&gt;</code> to register the mach name in the GUI session domain, where client lookups hit mine first. A shim dylib covered both <code>xpc_connection_create</code> entry points because VideoToolbox used the plain one. Interposing only the <code>_mach_service</code> variant caught nothing and cost a round. The shim went into a re-signed copy of <code>avconvert</code>, since platform binaries stripped <code>DYLD_*</code> even with AMFI relaxed.</p>
+<p>Five dead launchd routes got mapped along the way. The boot-time mach-name alias bypassed the disabled database and re-derived from the sealed path no matter what I booted out. Bare execution failed because XPC needed launchd's checkin port. The nullfs idea was a fantasy on macOS. A failed redirect retried through a non-interposed path and spawned the system service anyway.</p>
+<p>On the untagged copy, wrap, fill, and OOB executed fully for the first time anywhere. One receipt was an <code>mfm_free+876</code> brk corpse at the friend's exact site. Another was an <code>EXC_GUARD</code> on <code>_xpc_pipe_routine</code> whose guard code contained <strong><code>0xd9d9d9d9</code>, my pad bytes</strong>, baked into the guard identifier. Once my filler appeared inside a kernel guard code, I could stop guessing whether the overflow had run.</p>
+<h3 id="8-3-v6-through-v11-surviving-my-own-overflow">8.3 v6 through v11: surviving my own overflow</h3>
+<p>The overflow worked and the service kept dying. The next rungs were about staying alive, because a dead service could not perform the second decode.</p>
+<p>The c4 geometry rule came from observed runs. The paramset/wrapper buffer sat a constant <strong>0x24000 below</strong> the fill destination, so a forward overflow could never reach back into it. The smash zone was post-destination only: guarded XPC pipe buffers and session objects.</p>
+<p>Diffing corrupted and clean 16 KB dumps locked the smash-zone field map: <strong>14 live pointer fields at fixed destination offsets</strong> from <code>+0x20</code> through <code>+0x7b8</code>, split between a context cluster and destination-adjacent buffer pointers. The wrap's minimum geometry always corrupted the 11 fields from <code>+0x2a0</code> upward.</p>
+<p>Then a three-file triad proved value steering. The overflow geometry was identical, and only the 11 smashed values differed:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>weapon</th>
+<th>the 11 slots contain</th>
+<th>fate</th>
+</tr></thead><tbody>
+<tr><td>v6</td><td><code>0x07</code> pad</td><td><code>mfm_free</code> brk corpse, an allocator trap</td></tr>
+<tr><td>v7</td><td><code>0xAA...k</code> markers</td><td>instant corpse-less kill through an abort path</td></tr>
+<tr><td><strong>v8</strong></td><td><strong>nulls</strong></td><td><strong>service survives the full overflow</strong>, same PID, zero corpses, clean "Cannot Decode" through XPC</td></tr>
+</tbody></table></div>
+<p>Three fates, one geometry, values only. That was control.</p>
+<p>The v9 single-pivot sweep put nulls everywhere except one marker slot per fire. It mapped the hot slots and proved at corpse level that the corrupted field's value was the <code>free()</code> argument. That was file-only arbitrary-value <code>free()</code>.</p>
+<p>The v10 copy-end ladder shrank NALs to stop the copy at <code>+0x400</code>, <code>+0x500</code>, or <code>+0x600</code>, all surviving. It added byte-granular control of the smash extent. v11 partial-pivoted four bytes into a hot slot while preserving the high bytes. The address-preserving shape survived mechanically.</p>
+<p>There was also a history rule: a warmed service survived weapons that killed a cold one deterministically. Every later deterministic protocol therefore started with a fresh bootstrapped service.</p>
+<h3 id="8-4-the-m4-came-online">8.4 The M4 came online</h3>
+<p>On the afternoon of Sep 28 I connected to the friend's M4 Pro: macOS 27.0, no MTE subsystem, SIP on, stock. I checked fat-binary identity the hard way. The executing arm64e-v2 slice was byte-identical to my M5 statics; an earlier wrong-slice probe had produced a false mismatch.</p>
+<p>The first fires used the stock system service. v6 returned rc=205 with a silent smash and no corpse. v9_8 produced <code>_os_unfair_lock_corruption_abort &lt;- pthread_mutex_destroy &lt;- AVD+0xef438 &lt;- FigBaseObjectFinalize</code>. The full OOB copy had run in the real system service with no MTE anywhere.</p>
+<p>The M4 sweep mapped its own hot-slot wiring. The self-pointer slot <code>+0x2a0</code> produced a 21-corpse storm. The copy-end floor rule killed partial pivots on the hot slots: they all sat below the <code>+0x408</code> floor and were geometrically unreachable by partial overwrite. Value attacks were the remaining option, and those needed a leak or a spray.</p>
+<p>At that point I had controlled overflow, controlled survival, and controlled <code>free()</code> arguments. Arbitrary write was still blocked on exactly one thing: the address side. Every route to a targeted free needed a heap address I did not have. I stopped trying to steer the free and started reading the allocator itself.</p>
+<h3 id="8-5-unlink-b-the-store-hiding-in-teardown">8.5 UNLINK-B: the store hiding in teardown</h3>
+<p>The corpses kept saying <code>mfm_free+876 brk #0xc473</code>: Apple's magazine allocator refusing something during teardown. The friend had already decoded the unlink store on their rig in receipt r136. Their 7/7 corpses with <code>base + X11×16</code> faulting addresses independently showed that the store executed with attacker-chosen operands. I re-derived it from a full dump on my side and verified their rule byte-exact:</p>
+<div class="code-wrap"><pre><code>UNLINK-B (mfm_free +760..+908):
++764   add  x8, [sp+8], x9&lt;&lt;4      ; far-B = arena+0x10000 + j*16
++844   ldp  x16, x11, [x8]         ; x16/x11 = the CONTENT of that cell
++856   autdb x16 (key 0x92b1&lt;&lt;48)  ; THE GATE, +876 brk #0xc473 on failure
++884   add  x12, x19, x16&lt;&lt;4       ; store1 addr = arena + (x16&lt;&lt;4)
++888   add  x9,  x19, x11&lt;&lt;4       ; store2 addr = arena + (x11&lt;&lt;4)
++900   str  x11, [x12, #0x8]       ; THE STORE: raw x11, no checks
++908   str  pacdb(x16), [x9]       ; self-heal write-back
++648   stp  xzr, xzr, [x8]         ; free-side: freed cells fully zeroed</code></pre></div>
+<p>Three facts fell out.</p>
+<p>First, <strong>far-B was a fixed arena-relative cell</strong> at <code>arena+0x1FD10</code>, and its content, the <code>x16</code>/<code>x11</code> pair consumed by unlink, was inside my overflow's landing zone. The allocator was reading my file bytes as freelist metadata. A live carve probe read my actual PPS bytes in that cell.</p>
+<p>Second, <strong>zero passed the autdb gate structurally</strong> because zero authenticated to zero. The brk corpses had all been nonzero garbage failing the gate. With <code>x16 = 0</code>, the gate opened for anyone. The friend's Intel work had found the same thing from the other side: the gate was a top-bits/PAC-validity check, not a value check. Their result made my earlier PAC-capture and detach-rotation detour unnecessary.</p>
+<p>Third, <strong>with <code>x16 = 0</code>, store1's address was <code>arena + 8</code></strong>. That was the bump-serve hint, the raw u32 the allocator's bump path consumed on the next carve.</p>
+<p>The free path I had been fighting for a week was not the obstacle. It was the write primitive. I only had to feed it zero in the link half and a chosen index in the data half:</p>
+<div class="code-wrap"><pre><code>poison cell = [ qword 0 | qword x11 ]     ; link passes the gate, data is ours
+       | the teardown unlink executes
+       v
+[arena+8] := x11                          ; the bump hint is poisoned</code></pre></div>
+<h3 id="8-6-m4w1-through-m4w12-building-the-two-file-sequence">8.6 m4w1 through m4w12: building the two-file sequence</h3>
+<p>The next two days were weapon iterations, each with a receipt and a lesson.</p>
+<p><strong>m4w1</strong> used <code>x11 = 0x1FD1</code>, a slide-independent arena-relative index. It was the first non-destructive weapon class on this chassis: zero new corpses, and the decode session hung while allocating from my bytes. The overlap probe confirmed live that the store executed with my value in the register and the freelist now linked into my cell.</p>
+<p><strong>m4w2 proved chain governance.</strong> I crafted a two-cell chain. The allocator read my links, walked two cells, passed the gate, terminated cleanly, and reported rc=205 through XPC with the connection alive. The allocator executed file-authored chains. A 0-link was not a terminator; it pointed at cell zero and the walk kept going. mfm freelists were circular, and termination meant the link returned to the size-class head. That took a weapon generation to learn, and the termination contract came from statics on my own machine while the M4 debugger was broken.</p>
+<p><strong>m4w3 through m4w8 mapped the alloc-side gates.</strong> <code>mfm_alloc</code> had the same autdb 0x92b1 discipline on head links, and bitmap free-bit verification meant stamped cells read as allocated and killed the carve. Then the catch-the-carve receipt arrived: session-1's poison persisted, and session-2's XPC message allocation, <code>dispatch_mach_msg_create</code>, walked my chain. That object had class and vtable fields, making it a real overlap-target class. The overlap target had identified itself.</p>
+<p><strong>The bump path came from statics on the same-build malloc.</strong> <code>mfm_alloc +216..+404</code> had zero gates. It loaded the hint raw from <code>[arena+8]</code>, computed <code>served = arena + 0x10000 + hint×16</code>, OR-set the bitmap without validation, and, crucially, did not zero the served memory. The list path zeroed; the bump path did not. Live-traced organic hints moved through <code>0x1119</code>, <code>0x1179</code>, <code>0x1239</code>, and <code>0x1261</code>, confirming that the slot was consumed on every carve.</p>
+<p><strong>m4w9 installed the hint poison</strong> with zero corpses and a clean error through XPC. A conditional-breakpoint verifier then stopped with my value live in the store register at +900. The store fired, receipted at instruction level.</p>
+<p>Every link was now individually receipted. What remained was composition: survive the post-store walks until a bump actually consumed the hint.</p>
+<h3 id="8-7-the-write-landed-around-2-am-on-sep-29">8.7 The write landed around 2 AM on Sep 29</h3>
+<p>The working sequence was weapon <strong>m4w12</strong> in session 1, then a legal carrier in session 2, 3 to 6 seconds later, through the avconvert door. The debugger was eyes-only.</p>
+<p>At the stop, the hint slot <code>[arena+8]</code> held <code>0x1FB1</code>. My poison had won the last-write race. The target at <code>arena+0x2FB10</code> read <code>0x61, 0x62, 0x63, ...</code>: file-chosen bytes at the file-chosen arena-relative address, persisting across stops.</p>
+<p>That was <code>wr_5</code>.</p>
+<p>Then <code>pl_311</code> won on the first try in a different service instance, with the value already present at the first bump stop. The c2 series added eight more slot-wins with the <code>0x61</code>-byte correlation 8 for 8. Finally cf36/s10 landed <code>0xdeadbeefcafebabe</code> qwords at the served target and held them for the entire session, through fill, carrier, and teardown, at stops D1-D10.</p>
+<p>One value-source correction kept us honest. The bytes that landed were the weapon's own fill pads, not the carrier's. I discovered that because the served region kept containing ascending <code>0x61</code> pads no matter which carrier flew. The demo value had been in the wrong file the whole time. I moved the cafebabe into the weapon pads, and the original demo ask, "write <code>cafebabedeadbeef</code> into the 256 KB," was achieved in the precise sense:</p>
+<div class="code-wrap"><pre><code>THE PRIMITIVE:
+
+  WRITE( addr = arena + 0x10000 + 16·x11,    ; x11 = a qword in the weapon file
+         value = the weapon&#x27;s own NAL pad bytes )  ; fully chosen, 64-bit granular
+
+  slide-independent (arena-relative arithmetic only)
+  file-only delivery (two decodes: weapon, 3-6 s, carrier)
+  win rate ~5/9 rounds, deterministic on a win</code></pre></div>
+<p>The builder <code>build_arw_poc.py</code> documents the anatomy: 4×64 PPS arrays on an lhvC short-header chassis, every entry a 0x118-byte body starting with a real PPS header so the box parses as valid; entries 0-8 the <code>[0 | 0x1FB1]</code> poison cells; entries 9-219 ascending <code>0x61</code> fill; entries 220-255 the cafe carpet, the value served to the chosen address.</p>
+
+<section class="explainer" id="write-demo" data-demo="write" aria-labelledby="write-demo-title">
+  <div class="explainer-head">
+    <div class="explainer-title" id="write-demo-title">Two decodes become one write</div>
+    <span class="live-label">MFM ARENA MODEL</span>
+  </div>
+  <div class="demo-body">
+    <div class="instrument">
+      <div class="chain-nodes">
+        <div class="chain-node" data-write-node="0"><span class="node-index">01</span><span>Weapon decode: overflow carries the poison cell</span></div>
+        <div class="chain-node" data-write-node="1"><span class="node-index">02</span><span>Teardown unlink reads x16 = 0, x11 = 0x1FB1</span></div>
+        <div class="chain-node" data-write-node="2"><span class="node-index">03</span><span>Raw store poisons the bump hint at arena+8</span></div>
+        <div class="chain-node" data-write-node="3"><span class="node-index">04</span><span>Legal carrier makes a quiet allocation</span></div>
+        <div class="chain-node" data-write-node="4"><span class="node-index">05</span><span>Bump serve selects arena+0x2FB10 without zeroing</span></div>
+        <div class="chain-node" data-write-node="5"><span class="node-index">06</span><span>The weapon's pad bytes land and persist</span></div>
+      </div>
+      <div class="arena-readout" data-field="write-readout">[arena+8] = organic hint<br>[arena+0x2FB10] = 0x0000000000000000</div>
+    </div>
+    <div class="demo-copy">
+      <div class="step-number" data-field="write-step">Step 1 of 6</div>
+      <h3 data-field="write-title">The weapon carries the poison</h3>
+      <p data-field="write-body">The count-wrap overflow puts a crafted [0 | 0x1FB1] pair where the allocator will later read freelist metadata.</p>
+      <code class="demo-equation" data-field="write-code">cell = [ qword 0 | qword 0x1FB1 ]</code>
+    </div>
+  </div>
+  <div class="demo-controls">
+    <button class="demo-button primary" data-action="play" type="button">Play sequence</button>
+    <button class="demo-button" data-action="prev" type="button">Previous</button>
+    <button class="demo-button" data-action="next" type="button">Next step</button>
+    <div class="step-dots" data-field="write-dots" aria-label="Choose a write-chain step"></div>
+  </div>
+</section>
+
+<h3 id="8-8-the-scope-of-arbitrary">8.8 The scope of "arbitrary"</h3>
+<p>Ninety-odd rounds of fire data collapsed into five geometry rules. Each one retro-predicted the corpus.</p>
+<ul><li><strong>GL1, forward-hint:</strong> the bump consumed only hints forward of the live organic frontier, observed in the <code>0x0f99-0x20e0</code> band. Forward aims were consumed. Backward aims went 0-for-52 before the rule explained why. Aim at or above the frontier.</li><li><strong>GL2, quiet/busy:</strong> slot-wins happened in quiet arenas where an error-early session-2 generated no allocation traffic, but quiet arenas lacked consumers. Busy arenas from a real decode had consumers whose traffic overwrote the hint. The write landed when both coincided, hence <code>weapon</code>, 3 seconds, quiet carrier.</li><li><strong>GL3, survivor shape:</strong> nulls in the 11 victim slots let the service survive its own teardown, receipted 5/5 with zero corpses through Safari. Without that shape there was no two-session rhythm.</li><li><strong>GL4, reap window:</strong> the idle service was reaped after about 4 seconds, so a 3-second session gap was roughly a 50% same-instance lottery. Frozen-slot reads on wins could be reaped-instance artifacts.</li><li><strong>GL5, poison placement:</strong> the poison pair lived in NAL body padding with the 7-byte PPS header intact. Overwriting headers disarmed the wrap before the fill. Dense poison made the free walk hang on self-pointing cells.</li></ul>
+<p>The scope statement stayed unchanged: one mfm arena window around <code>arena+0x10000..0x4F000</code>, 16-byte granularity, forward-only, stochastic timing. Not other heaps, not the stack, not code pages. A scoped arbitrary write, but a real one, with receipts.</p>
+<h3 id="8-9-the-read-side-echoes-aimed-loads-and-a-fast-retraction">8.9 The read side: echoes, aimed loads, and a fast retraction</h3>
+<p>The macOS read primitive came in two forms.</p>
+<p><strong>The echo channel</strong> used the same bug backwards. I planted a pointer-shaped value, and when a consumer dereferenced it, the corpse's registers and fault address echoed the consumed bytes. The first receipt was my favorite fault address in the campaign: <code>0x00004d4c4b4a4968</code>, little-endian <strong>"hIJKLM"</strong>, my ascending pad bytes used as an address at the <code>mach_msg2</code> XPC consumer.</p>
+<p>Then came the object-creation corpse: <code>class_createInstance &lt;- dispatch_mach_msg_create &lt;- _xpc_serializer_pack</code>, with session-2's XPC reply object consuming my bytes as allocator links. The <code>objc_release</code> receipts had the released object pointer equal to my pad run. The capstone was <code>CMBaseObjectGetVTable</code> with <code>x0 = 0xcaefbeaddebebafe</code>: 8 of 8 bytes mine, faulting at exactly <code>x0+0x18</code>, the disassembled vtable load. File-planted bytes were flowing into live call chains as <code>this</code> pointers.</p>
+<p>The echo channel also produced a retraction I am proud of. A PAC'd form of the echo repeated fault addresses identically across independent service instances. I briefly claimed it was an invertible <code>pacdb</code> oracle table: fire markers, record faults, and choose the marker that produced any desired address. An eight-marker ladder killed that claim in three hours. The fixed fault was organic cell content, not a marker-dependent transform. It was same-cell determinism, not my value. I retracted it in writing that night. The discipline applies to good news fastest.</p>
+<p><strong>The aimed load</strong> was the friend's lane, cross-validated. At <code>objc_msgSend</code> sites, file bytes steered <code>x16</code> to an arbitrary 64 KB-aligned address, and +32 performed <code>x10 = [x16+0x10]</code>. That was the read, bit-exact, with a prefire oracle proven 3-for-3 and the value landing in corpse registers. One qword cost one dying service. When I merged the ledgers, the honest grade was arbitrary read on macOS, crash-priced, and not on iOS.</p>
+<h3 id="8-10-six-attempts-at-pc-control">8.10 Six attempts at PC control</h3>
+<p>With write and read-adjacent primitives, the next question was PC control. I built and fired six lanes. The negative results are the most PAC-dense part of the campaign.</p>
+<p><strong>The vtable plant.</strong> <code>CMBaseObjectGetVTable</code> decoded as <code>ldr x16,[x0,#0x18]; autdb</code> with modifier <code>obj | 0x2d32&lt;&lt;48</code>. Vtable pointers were address-bound and reusable only at the same address in the same boot. The r180 corpus held more than seventeen corpses faulting at that autdb with object pointers built from my carpet. The call chain through file-planted fields was real, and autdb killed it every time.</p>
+<p><strong>The constructor rule.</strong> Victim objects were born in my zone and caught at the exact carpet address, but their constructors zeroed the served region before first use. Fill bytes were pre-constructor, so plants had to arrive after construction. The write primitive could do that by bump-serving onto a live victim, but the timing compound never landed before the door closed.</p>
+<p><strong>The spared-field map.</strong> <code>dispatch_mach_msg_create</code> had object size 0x60. Its constructor spared <code>+0x00-0x0F</code>, <code>+0x20-0x47</code>, <code>+0x54-0x57</code>, and <code>+0x5C-0x5F</code>. The object's +0x00 dispatch vtable slot was constructor-spared, so a served object's vtable pointer would have been my qword. It was mapped, never cashed.</p>
+<p><strong>The send-drain lane.</strong> <code>_dispatch_mach_send_drain+912..944</code> performed autda with key 0x6ae1, loaded the handler slot with <code>ldr x8,[x16,#0x58]</code>, and called it through blraa with key 0xc890. Channels harvested in the 0x100 band, the same band as the arenas, so they were in write reach. My pads occupied the channel-pointer slot deterministically on slot-win rounds.</p>
+<p>Then I hit the dual-signature conflict: the value that won the channel slot also had to pass the allocator's autdb 0x92b1, and one value could not satisfy both signatures. I proposed a small-value route because values below 0x1000 skipped authentication, then retracted it after full decode showed small values were state bits, not indices. I had misread a branch.</p>
+<p>One eerie receipt survived for a while: handler resolution resolved into my arena, with blraa's target register equal to the arena base in 8/8 stops across five services. A clean-session control then showed that the page-aligned form was organic behavior and only the mid-page resolutions were corruption-specific. The final verdict was a rich crash surface, not a demonstrated execution surface.</p>
+<p><strong>W2, the second store.</strong> The unlink's self-heal write, <code>str pacdb(x16),[x9]</code>, fired with signed-pointer values. The two-sided topology rule then showed that its aims broke allocator topology. Closed.</p>
+<p><strong>The branch census.</strong> I ended the question with a full branch-plane audit of the media stack. CoreFoundation had 21,372 authenticated calls and 340 plain <code>br</code>, every one a switch trampoline from read-only tables. CoreMedia had 224, all trampolines. VideoToolbox had 12. libdispatch had 11. malloc had zero. <strong>There were zero unauthenticated indirect branches anywhere in the stack.</strong> Every call site was A-key authenticated, and every vtable died at autdb.</p>
+<p>One doctrine survived: <strong>leak-and-plant</strong>. Do not forge a signature; transplant one. Corrupt a copy's <code>(dst, src, len)</code>, whose descriptors assembled from stack-frame locals the overflow already reached, so the daemon itself moved genuinely-signed bytes into the consumer slot. Then blraaz authenticated a real pointer and passed. That rung needed the receptive-arena state. The door closed first.</p>
+<h3 id="8-11-the-close-out-audits-fuzz-a-draft-and-a-door-that-shut">8.11 The close-out: audits, fuzz, a draft, and a door that shut</h3>
+<p>The rest of the macOS era is a masterclass in knowing when to stop:</p>
+<ul><li><strong>The full binary audit</strong> covered the RBSP family, CommandBuilder, parseSPS, client-side bridges, and every framework touched by the path. It was clean end to end.</li><li><strong>A 118-mutant fuzz campaign</strong> found zero new bugs. The one family it surfaced, single-bit PPS tail flips, became the MLPPS DoS below.</li><li><strong>Adjacent findings were graded honestly.</strong> The MLPPS NULL-deref family had an approximately 80% crash rate per fresh Safari delivery, using a count-driven 31-stride table walk over a never-populated pointer chain and faulting at <code>AVD+0x1ddf4</code>. Single-bit flips sufficed. A box-valid <code>avcC</code> with a <code>0xFFFF</code>-declared entry passed CoreMedia validation and hung <code>qlmanage</code> for more than 60 seconds on both Macs. CoreMedia's <code>hevcbridgeParseVPSExtension</code> had an uncapped count toward saved FP/LR; statics were real, but it was never observed executing across more than twelve instrumented deliveries, so I graded it delivery-dormant. The HEIC/.mov family produced a client-side hang, with writes never landing in the service. CHB-1 got as far as a PoC package before full decode showed the checked reads hidden by a truncated dump. It became the campaign's ninth retraction. The stall behavior itself was real and kept.</li><li><strong>The PSIRT draft</strong>, written 10-02, contained three findings: the count-wrap overwrite at high severity, the MLPPS NULL-deref at medium, and the dormant stack-write candidates as informational, with repro, receipts, and scope notes.</li><li><strong>The strangest receipt was silence.</strong> On 10-01 I re-verified with weapons MD5-identical to the September receipts on the same binary and OS. The result was rc=0 silent across 39 manual rounds and 8 soak rounds, with no write. The receptive arena state, whatever heap history made a fresh service's arena land in the winnable geometry, ended with the September 29/30 reboot and never returned.</li></ul>
+<p>I spent two days hunting for a determinizer. The cause was environmental rather than minutes-scale. I mapped in-window bands per boot and confirmed the result with a live-window instrument. The final status was <strong>macOS ARW = receipted but door-closed</strong>: the primitive was proven five receipts deep, the entry condition was gone, and a soak daemon stayed behind to watch the arena autonomously. A one-page HIT-CARD told whoever was on shift exactly what to do if the oracle ever reported DOOR-OPEN.</p>
+<hr>
+<h2 id="9-porting-the-write-to-ios-one-instruction-explained-the-platform-difference-oct-1-3">9. Porting the write to iOS: one instruction explained the platform difference (Oct 1-3)</h2>
+<p>After the macOS write, the obvious question was whether the chain ported. The attempt ran on an iPhone 13 Pro with 18.5 over one intense night and produced the campaign's most important delta receipt.</p>
+<p>The m4w12+legal pair went over LAN HTTP through a Safari sequencing page. The weapon killed <code>videocodecd</code> 4-for-4. The Frida exception handler caught the exact trap at <code>libsystem_malloc+0x4680, brk #0xc473</code>:</p>
+<div class="code-wrap"><pre><code>ldp x16, x8, [x9]
+mov x17, x9
+movk x17, #0x92b1, lsl #48
+autdb x16, x17          ; the free-list walk AUTHENTICATES our bytes
+xpacd x17; cmp; b.eq ok
+brk #0xc473             ; our bytes fail the signature check</code></pre></div>
+<p>The write landed in allocator metadata on iOS. The trap itself proved the walk was reading my data. But iOS authenticated free-list pointers where macOS had consumed the hint raw. That was the platform delta, one instruction, receipted. Everything that worked on the M4 died at that brk on iOS.</p>
+<p>Some things did port. The aim sweep found a survivor family, a 297 KB count-lie chassis whose corruption the allocator never re-touched across five decode rounds. A memory-diff scan found its landing zone: <strong>2,014,378 bytes of file-chosen pads in a mapped heap region with the daemon alive</strong>.</p>
+<p>Count tuning then found w66c3000, the vtable-class receipt. <code>pc = 0x4e50cb02318af470</code>: the daemon called through a corrupted function-pointer field, and PAC killed the jump just as it did with the macOS primitive. It fired through the zero-click thumbnail lane using <code>preload=&quot;metadata&quot;</code> and <code>#t=0.1</code>, on page open with no interaction. It was deterministic 2/2, with an identical fault target across fires and a stable landing.</p>
+<h3 id="9-1-would-a-pac-bypass-have-been-enough">9.1 Would a PAC bypass have been enough?</h3>
+<p>I asked myself the direct question: if I had a PAC bypass, would I control PC right now?</p>
+<p>An exception-time scan found the called pointer's record on the main-thread stack. It held both unsigned and signed forms, copied there by program logic from the heap object I had corrupted. The called value was therefore a chained deref, a heap pointer re-formed inside the corrupted struct, not my raw bytes.</p>
+<p>A marker test settled it negatively. Replacing the whole carpet with <code>0x41/0x42</code> did not change the fault target. My corruption smashed structure, not the value channel.</p>
+<p>I corrected my earlier optimism in writing: <strong>bypass alone would jump to heap data, hit NX, and crash rather than give control. PC needed a bypass, slot-value control, and one leak.</strong></p>
+<p>The consumed structure was a <strong>CFMachPort callout</strong>, a mach-message callback fired when a message arrived on the corrupted port. A geometry capture found the escalation path: my pad copies landed on the same stack pages, 0x670 below the callback record. The overflow had reached the stack plane, and with enough count it would overwrite the callout record itself.</p>
+<h3 id="9-2-the-census-the-transplant-and-a-file-only-oracle">9.2 The census, the transplant, and a file-only oracle</h3>
+<p>I dumped four modules through a two-argument <code>send()</code> RPC pump at 2.4 seconds per 5.7 MB module, then counted the branch plane. There were zero unauthenticated indirect calls in the entire media stack. I also corrected my crash model: the faulting pc was the ELR auth-fail residue of an authenticated call that failed. My earlier unauthenticated-branch reading was wrong and was retracted on the spot. A PAC A-key bypass was required; no free lane existed.</p>
+<p>The 2 MB carpet's copy engine was mapped next. The large copies were <code>_platform_memmove</code> from CF append-family calls, with descriptors assembled from stack-frame locals. A band search found the transplant chassis at count <code>0x22C0</code>: maximum overflow depth, daemon alive, and the full copy sequence completing through corrupted state. The idea was to overwrite a copy-time frame so the daemon's own memmove moved genuinely-signed bytes into the consumer slot.</p>
+<p>The honest correction followed. The carpet overflow itself was an inlined parser loop, and the hookable copies had validated parameters. The transplant needed the CMBlockBuffer heap objects.</p>
+<p>The next phase had a strict rule: no Frida, file-only. That produced a better instrument: <strong>the <code>.ips</code> corpse as a complete file-only oracle</strong>. <code>usedImages</code> supplied the full slide table, <code>threadState</code> supplied x0-x28, <code>frames</code> were symbolicated, and <code>instructionByteStream</code> contained bytes at the fault.</p>
+<p>The crash site then disassembled into a read-oracle design:</p>
+<div class="code-wrap"><pre><code>ldr w9,[x19,#0xe8c]
+ldr x10,[x19,#0x1fe0]
+ldr x10,[x10,#0x200]
+umaddl ...
+ldrsb w11,[x11,#0x1a]
+cmp w24,w11
+b.eq ...</code></pre></div>
+<p>Controlling <code>context+0x1fe0</code> would point the entries pointer at a carpet-resident fake table whose reads reached any chosen address. Output would come through the far echo and a one-bit equality match per dying consumer. The context object sat adjacent to the landing zone, and its <code>+0x1fe0</code> was already smashed to zero by the carpet, so it was reachable and partially controlled. Then the launchd throttle wedged the phone, and the era closed where the Unified Law had found it.</p>
+<hr>
+<h2 id="10-ios-27-0-1-old-closures-died-and-my-largest-new-claim-did-too-oct-5-15">10. iOS 27.0.1: old closures died, and my largest new claim did too (Oct 5-15)</h2>
+<p>The next phone was an iPhone 11 on iOS 27.0.1 (24A446), rootless-jailbroken. An iPhone 17 Pro Max served as the MTE wall-measurement device.</p>
+<p>The first problem was extraction. The sealed system volume hid the dyld cache from the jailbreak's sandbox. I pulled the 10.7 GB IPSW, mounted the cryptex, and extracted every dylib with symbols. That gave me full statics before any phone contact.</p>
+<h3 id="10-1-the-allocator-was-present-and-the-walk-had-another-truncated-count">10.1 The allocator was present, and the walk had another truncated count</h3>
+<p>The first question was whether the allocator lane existed at all. Statics answered yes: the mfm engine was fully present with symbols intact, the same autdb 0x92b1 gate constants, zeros passing, and the raw store unchanged from the M4 receipts. MTE gating was present but flag-gated.</p>
+<p>I then decoded the parser family from scratch: CHB0, the safe H.264 raw copy; CHB1, the HEVC parser calling the walk fn and build engine; and CHB2, the JVT AVC parser.</p>
+<p>The walk fn revealed a fourth form of the two-pass lie. SPS/VPS buffers were allocated at <code>(count &amp; 0xFF) × max_len</code>, 8-bit truncated, while the march ran the full u16 count. Mod-256 gate windows were checked before allocation. The weapon geometry was VPS total 257, gate pass, 24-byte allocation, and roughly 7 KB of marching NAL bodies past a typed malloc.</p>
+<p>Two candidate weapons died to their own audits: the count×9 premise and then a matrix-allocation theory, retractions #21 and #22. That was the process working. The third finding survived: the inline-march write. The wrapper embedded its NAL-length tables at the count fields, <code>+0x15e8/+0x15f0</code>, so the count fields were slot zero of their own tables. hvcC and lhvC shared one continuous march cursor, and no capacity check existed anywhere in the family.</p>
+<h3 id="10-2-the-live-ladder">10.2 The live ladder</h3>
+<p><strong>The 18.5 blocker died.</strong> A hardware breakpoint caught <code>__mfm_free_block</code> running inside <code>videocodecd</code> on the Safari-driven decode path. It first appeared on a pthread workqueue for Foundation free traffic, then one instruction before the bitmap store on the decompressionsession XPC queue. The mfm engine was live in the real decode lane. The 18.5 rule that mfm never ran in thumbnail decode had been true on that build and was false now. Closures from earlier builds die quietly, and this campaign receipted that twice.</p>
+<p><strong>AirDrop delivered without a click.</strong> Arrival triggered a metadata decode, and Apple accepted a 93-entry hvcC.</p>
+<p><strong>The first non-idempotent live write moved one bit.</strong> I single-stepped the store during an AirDrop-delivered weapon fire. Memory went from <code>0x...fdc0fcf</code> to <code>0x...fdc07cf</code>, XOR <code>0x800</code>: bit 11 cleared at the computed address. The full chain was live: zero-click AirDrop, thumbnail, 93 entries, decode, teardown, mfm free, bitmap write. The rule I imposed on myself was never to use <code>continue</code> in those sessions, only <code>ni</code>/<code>si</code>, because the watchdog killed frozen daemons.</p>
+<p><strong>The slide rule asserted itself after reboot.</strong> The dyld cache re-slid from <code>0x190957000</code> to <code>0x18f53b000</code>, and a reused breakpoint silently landed in Foundation bitmap data, the wrong module. I recomputed the slide every boot and AR-verified every breakpoint against statics before arming it by byte-comparing the first instructions. <code>image dump sections</code> lied for cache modules.</p>
+<p><strong>The route rule split iOS from macOS.</strong> Live decode of <code>mfm_free</code> showed that iOS frees walked the bitmap engine only. The macOS unlink store was never reached. The iOS ARW path was bitmap poison, not unlink poison. Two earlier "Mac store hits" on iOS turned out to be realloc false positives, so store sites had to be symbol-verified against the extract.</p>
+<h3 id="10-3-the-carrier-wall-and-the-in-process-kit">10.3 The carrier wall and the in-process kit</h3>
+<p>The count-truncation form was real in the daemon but unreachable through any accepted file shape. The client-side walker validated VPS/SPS content before the XPC handoff. Three independent delivery paths died: VPS duplicates were accepted but never marched, SPS duplicates were rejected at two, and PPS duplicates were accepted but capped at 64 total.</p>
+<p>The bypass was the friend's in-process harness, <code>vtread</code>, <code>vtdecode2</code>, and <code>dscdump</code>. It built the <code>CMVideoFormatDescription</code> in-process with client file validation out of the loop. The same-path receipt proved that the harness lane was byte-identical to the Safari lane, backtrace to the instruction.</p>
+<p>The file-side delivery breakthrough came from a bug in my own tooling. <code>stsd</code> was nested inside moov/trak/mdia/minf/stbl, and my top-level scanner had never patched the sample-entry size. Every earlier "rejected" file had been broken packaging, not rejected content. With the nested patcher, counts were unvalidated on the lhvC lane, and a 256-entry VPS array passed.</p>
+<h3 id="10-4-a-silent-overflow-on-the-real-safari-lane">10.4 A silent overflow on the real Safari lane</h3>
+<p>The JVT/AVC lane, CHB2, was reachable only through the serialized-config path, Safari's real XPC lane. I used 1 SPS plus 92 duplicate PPS entries, 93 entries into an 80-slot table.</p>
+<p>My first read almost called the result absorbed. Then I made myself re-check it, and that became a campaign rule: <strong>read the malloc chunk header at <code>base-0x20</code> before any absorbed verdict.</strong> The value <code>0x000000f000000140</code> gave size 0x140, exactly 80 u32 slots. Entry 81 was the first byte past the chunk. The overflow was real.</p>
+<p>The drill was one stop at the march store, one continue, and one stop at the parser epilogue on the success path. The table held the SPS length. Past the chunk end were my 62 PPS-length u32s stamped onto neighbor territory. The daemon was alive and the parser returned success. That was the first silent, survivable heap overflow on the real Safari lane.</p>
+<p>The values were chosen NAL lengths from 1 to 65535. The count was the entries past 80, up to about 206 slots or 824 bytes through the u8 PPS-count byte.</p>
+<h3 id="10-5-the-fake-header-was-planted-and-nothing-read-it">10.5 The fake header was planted, and nothing read it</h3>
+<p>I planted a fake mfm chunk header byte-exact at the boundary. The <code>0x05</code> to <code>0x11</code> transition landed exactly at the chunk edge, the daemon stayed alive, and the silent groom completed.</p>
+<p>Then the consumption verdict killed the glibc playbook on this allocator: <strong>mfm carve was bitmap-driven, and a forged inter-chunk header in virgin arena space was inert because nothing read it.</strong></p>
+<p>The spray work followed. Per-child arenas broke post-hoc scans. Conditional breakpoints were secretly LLDB-layer round-trips that killed child daemons around stop seven. The useful result was that all six spray fillers reused one table address, so the weapon's table landed immediately after the fillers'. Live-table adjacency was real.</p>
+<h3 id="10-6-the-out-of-bounds-read-announced-itself-through-an-allocation-size">10.6 The out-of-bounds read announced itself through an allocation size</h3>
+<p>An entry-1 length of 0x100 made the engine's own sum loop walk 648 bytes past the table into the wrapper's config fields, where it read a live heap pointer. The carpet allocation itself inflated to 6,432 bytes because of those out-of-bounds reads. The unexpected allocation size was direct evidence of the reads. That was the instruction-level OOB-read receipt.</p>
+<h3 id="10-7-the-adjudication-i-would-keep-if-i-did-this-again">10.7 The adjudication I would keep if I did this again</h3>
+<p>I then claimed an 840-byte march past the chunk, receipted in memory. A friend's independent rig fired the corner geometry at both field maxima, 31 SPS plus 255 PPS, and adjudicated the claim.</p>
+<p>My base anchor had been the carpet pointer slot, 0x10 below the actual table cursor. Worse, the "chunk header" I had read was <code>0x000000f000000140</code>, little-endian <strong>(320, 240)</strong>: the width and height of my own test video.</p>
+<p>The real layout had an SPS table of 32 slots and a PPS table of 256 slots, with counts at <code>+0x1900/+0x1904</code>. The maximum expressible march, <code>(31+255)×4 = 0x478</code>, fit inside the 0x480 table capacity. It was contained by field width.</p>
+<p>The claim died. Then the retraction was measured rather than merely accepted. I ran the discriminating fire on my own rig and live-read four words at the boundary. They matched the friend's prediction exactly: <code>[last][0][0x1f][0xff]</code>. The last stamp was ours, the spare slot was untouched, and both counts were intact. The config-record lane on 24A446 was closed by construction. Engine-1 AVC died at the receipts two days later. The hunt moved to the per-frame lanes.</p>
+<h3 id="10-8-the-last-session">10.8 The last session</h3>
+<p>On 10-15 the HEVC Table-C lane opened and closed on the same day through three-fire elimination. Sixty-four identical PPS entries produced engine count 1. Ninety-six unique-byte entries produced 1. Sixty-four distinct, properly <code>ue(v)</code>-encoded IDs also produced 1. The Safari serialization chain emitted exactly one parameter set per type per record. This was not a cap or a rejection: the record was accepted and played, and the serializer simply trimmed it.</p>
+<p>One discriminator remained open. If the trim lived in WebKit, any AVFoundation client could bypass it, and the 18.5 receipts proved AVFoundation had not trimmed there. One WhatsApp fire on iOS 27 would answer it. That is the unfinished sentence.</p>
+<p>The same session also produced honest registers after five broken attach attempts across two transports. A stale debugserver binary returned garbage registers, pc=0 and sp=0, over both USB and WiFi. The fix was the other binary, running in the foreground on the phone's WiFi IP.</p>
+<p>The rig rules that made the fires possible were banked too. Warm-before-weapon meant playing a normal video first, because a cold daemon plus a weapon was an instant watchdog kill with no parse. The fire-tab rule was never to type <code>uiopen</code> after a foreground debugserver, because its tty buffered the text and flushed ghost taps minutes later.</p>
+<p>The final artifact was a small kit for the friend's phone: two harness binaries, six media files, and a README whose rules compressed the whole campaign. Local lab only. Never send test media to anyone. Only fire what is included. Copy the <code>.ips</code> off, then delete everything. The assigned experiment remained open: does a mid-stream sample-description change reach DecodeFrame in the same session? The breakpoint <code>0x22a9c5af8 + slide</code> was armed in the README for whoever ran it next.</p>
+<hr>
+<h2 id="11-the-methodology-i-would-reuse">11. The methodology I would reuse</h2>
+<p>The bug took a day to find. The other fifty-eight days were discipline. If you take one thing from this post, take the process, because it generalizes and the bug does not:</p>
+<ol><li><strong>The status ladder.</strong> OBSERVED, TESTED, CONFIRMED, VERIFIED. Nothing was verified without an instrumented measurement cross-checked against statics on the exact binary. A feeling is not a finding.</li><li><strong>The retraction rule.</strong> Retracted material was never re-asserted. Twenty-two numbered retractions, five scope corrections, and four whole-document retractions each had a date and a falsifier. The ones I am proudest of killed good news: the PAC'd-echo oracle, the unauthenticated branch, the bypass-alone-gets-PC oversell, and the 840-byte write.</li><li><strong>Closures expire.</strong> When a lane closed, I re-read the back catalog. Closures from earlier builds died quietly, twice receipted: the 18.5 "mfm never runs" rule died with the later live receipt, and a September misread died during the later engine decode.</li><li><strong>Kill-under-attach was never a weapon receipt.</strong> A daemon that died parked under the debugger through the FigRPC watchdog's SIGKILL, "exit status 9," said nothing about the file. One September night of holder sessions leaving daemons suspended under dead debugservers filled two pages of the mistakes ledger: corpse watchers sorting by mtime even though analytics touched files, receipt greps covering only hex while <code>.ips</code> JSON printed decimal, identical bytes re-sent that never re-decoded, a live watch with no send, and the kill order, debugserver first and verified gone, then the task, because kill -9 was refused on a suspended process. A trap with no trigger is a null experiment.</li><li><strong>Read the malloc chunk header at <code>base-0x20</code></strong> before calling anything absorbed. Zeros past a buffer are either a big allocation or free heap. Ask my width-and-height chunk header.</li><li><strong>One variable per boot.</strong> On phones with wedge, quota, and backoff state, the unit of experimentation was the reboot, not the run. I budgeted crasher classes per boot. When a class went silent, I stopped, because no userspace recovery existed.</li><li><strong>Marker negative tests before crediting bytes-as-pointer.</strong> Carpet with <code>0x41</code>s. If the target did not change, the value was reconstructed rather than mine.</li><li><strong>The debugger was eyes-only in the exploit loop.</strong> Every macOS write receipt was verified with breakpoint reads; the exploit itself was two files and a decode. The day a primitive needs the debugger, it is not the primitive. When a TCO gadget built under LLDB could have unlocked the M5, my refusal to fire it was the doctrine working.</li><li><strong>Two rigs beat one.</strong> The friend's M4 and my iOS phones cross-validated constantly. Their unlink decode preceded mine. Their corner-fire adjudication killed my best claim. Our mutex measurements explained their survivals. The magnitude rule that corrected my brand value came from their corpses. Same code, different objectives: they parked finalizers to buy consumer time, and I took the quiet return so teardowns completed. Both choices were correct for their goals.</li><li><strong>The instrument failures mattered.</strong> A debugserver returned garbage registers over both transports until the other binary, foregrounded on the WiFi IP, gave real ones. Extract-versus-live had ±0x6000 slice drift. Conditional breakpoints were secretly round-trip traps. A nested-box patcher bug turned three days of client rejections into packaging failures. The launchd alias bypassed the disabled database. CrashReporter suppressed after roughly 15 crashes per hour. On the research VM, any daemon crash panicked the whole guest, which took three reboots to learn. The qlmanage thumbnail cache meant every fire needed a fresh filename.</li></ol>
+<hr>
+<h2 id="12-the-bug-formally">12. The bug, formally</h2>
+<p>For the record, the four build forms of the divergence, each verified in statics on the exact binary:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Form</th>
+<th>Build</th>
+<th>The lie</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>macOS 26.6/27 + iOS 26.6.1</td><td>Allocation from one count, <code>(total &amp; 0xFF) × maxLen</code>, copy driven by both hvcC+lhvC counts; <code>overflow = 4·count - 1024</code>, every byte file-controlled</td></tr>
+<tr><td>2</td><td>macOS 27 (26A428)</td><td>lhvC array count read u16, accumulated u32, truncated to u8 at the bound site (<code>ADD W8,W21,W8,UXTB; CMP #0x41</code>) before full-width copy loops; a declared 8192 wraps the check to zero</td></tr>
+<tr><td>3</td><td>iOS 27.0.1 (24A446)</td><td>Walk-fn allocations sized <code>(count &amp; 0xFF) × max_len</code> while the march runs the full u16 count; SPS mod 256 in [17,26], VPS in [65,104], checked before allocations</td></tr>
+<tr><td>4</td><td>iOS 18.5 (22F76)</td><td>March input-bounded with no destination capacity check; the march pointer is never re-based between arrays, a 2,887-instruction verdict</td></tr>
+</tbody></table></div>
+<p>The common machinery is the u16-length-as-u32 march, <code>STR W8,[X9],#4</code>, into inline wrapper tables at VPS +0x1488, SPS +0x14A8, and PPS +0x14E8, with one continuous cursor across arrays and boxes. The cell map has counts and mode at entries 64-67, the pack pair freed mid-CHB at 70/71, the cursor at 72, and entries 198+ past the wrapper allocation. The consumers, the mid-CHB free, teardown cluster, and engine sum loops, turn stamped lengths into control flow.</p>
+<p>CoreMedia's sibling parser, <code>_FigHEVCBridge_CreateHLSfMP4ParsingInfoFromHVCCAndLHVCData</code>, parses the same two boxes with a 64-bit guarded allocation and a per-append capacity check. The guarded pattern exists in Apple's own code, one framework over. AVD was the outlier, not a design choice.</p>
+<p>Reachability as tested: Safari/WebKit through a thumbnail metadata probe with zero interaction; WhatsApp through a received video's thumbnail in an open chat, byte-verbatim and receipted five times; AirDrop through arrival metadata decode; iMessage/QuickLook/document lane through one tap; and avconvert/qlmanage on macOS. The class precedents cited from day one were CVE-2021-30860 for count/length-only corruption and data-only exploitation, and CVE-2025-31200.</p>
+<p>Fix note, since it patched today: the honest fix is not another gate on the count. It is making the two passes incapable of disagreement: allocate from the copy's own accounting and bound the march by destination capacity. I do not know what Apple changed. I know the parse behavior that carried nine weeks of receipts no longer exists.</p>
+<hr>
+<h2 id="13-the-timeline-one-screen">13. The timeline, one screen</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>What happened</th>
+</tr></thead><tbody>
+<tr><td>08-22/23</td><td>WhatsApp surface dossier; five ranked live surfaces; video-thumbnail path flagged #5</td></tr>
+<tr><td>08-30/31</td><td>ZeroFrame found in statics of <code>decodeHEVCDecoderConfigurationRecord</code> at 0xC33E0; two-pass desync mapped; the frontier observation showed no-MTE phones could write silently into future-object memory</td></tr>
+<tr><td>09-01</td><td>Shape A MTE corpses and Shape B <code>free(0xBBBB0000AAAA)</code> receipted on macOS; FORCEDENTRY doctrine adopted; product path mapped; serialize lane closed by the 156&lt;257 proof</td></tr>
+<tr><td>09-01 afternoon</td><td>First on-device kill on 16 Pro with v3_pps_small one second after delivery, then the kill loop, mediaplaybackd cascade, and re-ignition on chat re-render</td></tr>
+<tr><td>09-01 evening</td><td>Zero-click kill of <code>videocodecd</code> through a WhatsApp video, watched live with no tap</td></tr>
+<tr><td>09-02</td><td>iOS 26 overflow math cracked as 4·count-1024; RUN1-10; MID-COPY destination steering; the 48 MB silent window; the dark-grey thumbnail; goal pivot to the in-WA lane; Σ-steering later retracted</td></tr>
+<tr><td>09-02-04</td><td>Survival work: mode-5 free-skip, state-3 teardown skip, the pre-scan revelation that all early survivals were vacuous, and the mutex calibration curve</td></tr>
+<tr><td>09-03/04</td><td>sig==0 immortal wrapper decoded; the D2 survival lane through stack-scratch CHB; #89 reclassified as a read; placement work found region segregation and real HOLE2 holes, then the wrapper-region rule killed the groom</td></tr>
+<tr><td>09-06/07</td><td>iPhone 11 pulled onto the bench; first iOS 18.5 corpse; the +0x1470 composite correction</td></tr>
+<tr><td>09-08</td><td>Sibling crossing proven at memory level; the Tansy oracle audit closed both exits; count-steer closed by caps; S5 header-forgery closed by checksummed free-lists</td></tr>
+<tr><td>09-08-10</td><td>ARW project: IDA deep-dive, the Unicorn emulator, E-series opened, and delivery rules for respawn races, PID tracking, wedge, and quota</td></tr>
+<tr><td>09-09/10</td><td>M4-Mac cartography takes 1-47: the mutex owner was a mach port name; the v3_wedge3 wedge met the survival bar; CFTSDFinalize; the N=2815 aimed-survive brush; the guard-fault ASLR oracle; the M1-M5 lab pack froze at "not arb R/W"</td></tr>
+<tr><td>09-10-13</td><td>iOS 18.5 MASTER-DOSYA week: bounded WWW through F02M, steering ×5, bounded RWW ×9; WhatsApp verbatim ×5 and 272 StartSession captures on genuine receipts</td></tr>
+<tr><td>09-18-20</td><td>Manager phases; write64-from-march closed empty; W4/W5 built</td></tr>
+<tr><td>09-21</td><td>WWW receipts: chosen-value stamp and chosen free, three kills across three boots, LLDB byte-exact; scope corrected four days later</td></tr>
+<tr><td>09-22-25</td><td>Friend cross-validation through E51/E103/E103B/E110: top-bits gate, quiet give-up, and magnitude rule; the cross-platform synthesis merged both ledgers and their aimed-load read</td></tr>
+<tr><td>09-25</td><td>macOS 27 lane opened; u8 count-wrap form; lhvC short-header fix; v6 chassis; WebKit lhvC gate and the M5 MTE wall at 12/12</td></tr>
+<tr><td>09-28</td><td>MTE routes A/B closed and C built as the entitlement-stripped service rig; v6/v7/v8 triad; v9 arbitrary-value free; c4 geometry; the M4 rig fired on the stock system service; UNLINK-B decoded and the friend's r136 verified byte-exact</td></tr>
+<tr><td>09-29, around 2 AM</td><td>Arbitrary write receipted as wr_5, then pl_311, c2 8/8, and cafebabe cf36/s10; the value-source correction; GL1-GL5</td></tr>
+<tr><td>09-29 day</td><td>Read-echo saga with "hIJKLM"; the vtable consumer; constructor rule; spared-field map; send-drain lane; the echo-transform retraction</td></tr>
+<tr><td>09-30</td><td>PC lanes closed one by one; W2; binary audit complete; in-window census; CHB-1 found</td></tr>
+<tr><td>10-01</td><td>PAC census found zero unauthenticated indirect branches; CHB-1 retracted as the ninth; HEIC/.mov families; the re-verification went silent because the receptive-arena door had closed</td></tr>
+<tr><td>10-02</td><td>MLPPS discovered at ~80% DoS; CM-VPSX mapped and graded dormant; the soak daemon deployed; PSIRT draft written</td></tr>
+<tr><td>10-01-03</td><td>iOS port: the autdb wall receipted at instruction level; the 2 MB relative write; the vtable-class receipt on the zero-click thumbnail lane; the honest PAC answer; CFMachPort named; the stack plane reached; the transplant chassis; corpse oracle; read-oracle design; the Unified Law closed the 18.5 island</td></tr>
+<tr><td>10-05</td><td>iOS 27 bench: IPSW pulled; mfm present with the same gates and raw store intact</td></tr>
+<tr><td>10-08</td><td>mfm live in videocodecd, killing the 18.5 blocker; AirDrop zero-click; bit 11 cleared for the first non-idempotent live write</td></tr>
+<tr><td>10-09</td><td>Slide rule; route rule, bitmap not unlink; the count-truncation form found through deep RE of the walk fn</td></tr>
+<tr><td>10-09-11</td><td>Carrier wall with three delivery deaths; the friend kit; same-path receipt; the nested-stsd patcher fix showed counts unvalidated on the lhvC lane</td></tr>
+<tr><td>10-12</td><td>Inline-march write; back-catalog synthesis; the chunk-header rule; the silent survivable heap overflow on the real Safari lane; byte-exact fake-header plant; bitmap verdict</td></tr>
+<tr><td>10-13</td><td>OOB-read carpet at 66,744 B; the write fire; the larger-write claims assembled</td></tr>
+<tr><td>10-13/14</td><td>External adjudication accepted and measured: contained by field width; the width-and-height chunk header; engine-1 closed</td></tr>
+<tr><td>10-15</td><td>Corpus organized into 1,729 files; verified master distilled; one-PS-per-record rule through three-fire elimination; the register-lane saga; the kit written</td></tr>
+<tr><td>10-27</td><td>Patched. This post.</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="14-what-nine-weeks-of-one-parser-taught-me">14. What nine weeks of one parser taught me</h2>
+<p>ZeroFrame started as a counting error in a box nobody reads, the parameter-set config record that rides inside every HEVC video. It kept paying because nobody reads it: not WhatsApp, which re-derives it blind; not the client walkers, which validate everything except the thing the daemon disagrees about; and for a long time not me, until a surface-ranking exercise pointed a flashlight at the parser with the best precedent-to-attention ratio on the platform.</p>
+<p>What I actually built, in the end, was not a complete exploit. It was a set of demonstrated primitives and a testing process that let me prove each step, keep the daemon alive where possible, and record the limits instead of guessing past them. The strongest primitive of the campaign is a write that lands perhaps five times in nine, only inside one arena window, on one class of hardware, through a door that shut on its own three days later. The strongest result is that I can tell you that sentence with a straight face and a receipt for every word of it.</p>
+<p>The two claims I retracted hardest, the Σ-steering write-what-where and the 840-byte march, both died to process, not to Apple. One of them died to a friend's rig firing the corner I did not. That is the part I would keep if I did it again.</p>
+<p>And the wall deserves its own paragraph: <strong>PAC held.</strong> Every road to the instruction pointer ended at an autdb or a blraa, and the census says there is no road around it, only through it with a genuinely-signed pointer in hand. The two honest escalation routes that remain are written down for whoever continues: bitmap-poison composition on the iOS per-frame lanes, and the macOS arena-window write toward a real object carve, rungs R2/R3, designed and never run, on M4-class hardware. When someone finds that read, they will know exactly which write is waiting: it is in the arena, sixteen bytes at a time, forward of the frontier, and it already knows how to survive.</p>
+<p>To the friend whose M4 carried half the receipts, whose adjudication killed my favorite claim, and whose kit holds the next experiment: thank you for all three equally. And the dark-grey thumbnail remains the campaign's high-water mark: I watched the bubble render and said "amazing".</p>
+<p>I finished writing this on my trip to Seoul, South Korea, for POC. The best thing to do on an 11-hour flight, it turns out, is write a blog post about a parser that could not count. I am very happy with the community and the people I met there. I saw the power of that community in person: researchers sharing notes, challenging each other's claims, and helping each other get the details right.</p>
+<p>I also used AI throughout this process. It helped me search, organize evidence, build and revise tooling, and challenge interpretations. A lot of the value was in deciding where to look and what to look for, then turning that into the next experiment. The research judgment still had to survive the evidence, but this would have taken much longer without AI.</p>
+<p>The soak daemon is still running. But the bug is patched, the ledger is closed, and the corpses are archived.</p>
+<p>Twenty-two retractions. Five platforms. Four forms of one lie. One parser that couldn't count.</p>
+<hr>
+<p><em>All testing was performed on devices I own or co-own, on isolated lab networks, with both ends of every delivery channel under my control. No third-party accounts, devices, or infrastructure were involved at any point. The weapon files and builder set are not published; the mechanism-level detail above is preserved so the defensive lesson - two passes over attacker data must not be allowed to disagree, and neither pass may trust a count the other one truncates - is checkable by anyone who reads the patch.</em></p>
+    </section>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-top"><span>ZeroFrame / patched 2026-10-27</span><a href="#post-title">Back to top</a></div>
+  <p>Local, authorized research. The animations are explanatory models of the parser and allocator behavior described in the article.</p>
+</footer>
+<script>
+(() => {
+  "use strict";
+  const bugStages = [
+    {
+      title: "The file declares two sources",
+      body: "Sixteen SPS entries arrive in hvcC. Another 241 arrive in lhvC. Each individual array passes its own per-array checks.",
+      code: "total = 16 + 241 = 257"
+    },
+    {
+      title: "The gate sees only the residue",
+      body: "The validation computes a mod-256 residue instead of comparing the real total with a destination capacity. The total of 257 is accepted as if it were one.",
+      code: "257 & 0xFF = 1\n(total - 17) & 0xFF = 0xF0  ; PASS"
+    },
+    {
+      title: "The allocation is sized for one",
+      body: "The SPS staging table is allocated from that truncated count. The real fill has not started yet, but its destination is already too small.",
+      code: "alloc = (257 & 0xFF) × maxLen\n      = 1 × 42 = 42 bytes"
+    },
+    {
+      title: "The fill uses the real bytes",
+      body: "The copy loop checks only that it can read each declared NAL body from the source. It never compares the write cursor with the allocation end. Six hundred forty-five bytes land past the table.",
+      code: "fill = 687 bytes\noverflow = 687 - 42 = 645 bytes\nCMP pos+len, len1  ; source-side only"
+    },
+    {
+      title: "The march writes decoder state",
+      body: "The second writer stamps each NAL length into the wrapper. Entries 70 and 71 form the pointer later passed to free(). Two file-chosen u16 lengths become one 64-bit argument.",
+      code: "STR W8, [X9], #4\nfree(0x0000BBBB0000AAAA)"
+    }
+  ];
+
+  const writeStages = [
+    {
+      title: "The weapon carries the poison",
+      body: "The count-wrap overflow puts a crafted [0 | 0x1FB1] pair where the allocator will later read freelist metadata.",
+      code: "cell = [ qword 0 | qword 0x1FB1 ]",
+      readout: "[far-B cell] = [0 | 0x1FB1]\n[arena+8] = organic hint"
+    },
+    {
+      title: "Teardown reads my operands",
+      body: "mfm_free's unlink path loads the cell. Zero passes the autdb gate structurally, while the other register carries my chosen arena-relative index.",
+      code: "ldp x16, x11, [far-B]\nx16 = 0\nx11 = 0x1FB1\nautdb x16, key 0x92b1  ; zero passes",
+      readout: "x16 = 0\nx11 = 0x1FB1\ngate = PASS"
+    },
+    {
+      title: "The unlink becomes a raw store",
+      body: "With x16 equal to zero, the store address is arena+8. That slot is the bump-serve hint. The write executes without a value-integrity check.",
+      code: "str x11, [arena + (x16<<4) + 8]\n[arena+8] := 0x1FB1",
+      readout: "[arena+8] = <span class=\"hot\">0x1FB1</span>\n[arena+0x2FB10] = 0x0000000000000000"
+    },
+    {
+      title: "The legal carrier allocates",
+      body: "Three to six seconds later, a legal file starts a quiet decode. Its normal allocation reaches the bump path and consumes the poisoned hint without another gate.",
+      code: "hint = [arena+8] = 0x1FB1\nserved = arena + 0x10000 + hint×16",
+      readout: "[arena+8] = <span class=\"hot\">0x1FB1</span>\ncarrier state = decoding"
+    },
+    {
+      title: "The serve chooses the address",
+      body: "The bump formula resolves to arena+0x2FB10. Unlike the list path, the bump path does not zero the served memory before the fill uses it.",
+      code: "served = arena + 0x10000 + 0x1FB10\n       = arena + 0x2FB10",
+      readout: "[arena+8] = <span class=\"hot\">0x1FB1</span>\nserved = <span class=\"hot\">arena+0x2FB10</span>"
+    },
+    {
+      title: "Chosen bytes land and stay",
+      body: "The fill copies the weapon's own pad bytes to the served address. The debugger only reads the result. The primitive is file-only, arena-relative, and independent of the slide.",
+      code: "WRITE(arena+0x2FB10, weapon pad bytes)\nreceipt: 0xdeadbeefcafebabe",
+      readout: "[arena+0x2FB10] = <span class=\"good\">0xdeadbeefcafebabe</span>\nstate = HELD"
+    }
+  ];
+
+  function initDemo(name, stages) {
+    const container = document.querySelector(`[data-demo="${name}"]`);
+    if (!container) return;
+    const field = key => container.querySelector(`[data-field="${name}-${key}"]`);
+    const title = field("title");
+    const body = field("body");
+    const code = field("code");
+    const step = field("step");
+    const dots = field("dots");
+    const play = container.querySelector('[data-action="play"]');
+    let index = 0;
+    let timer = null;
+
+    const dotButtons = stages.map((stage, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "step-dot";
+      button.setAttribute("aria-label", `Show step ${i + 1}: ${stage.title}`);
+      button.addEventListener("click", () => { stop(); show(i); });
+      dots.appendChild(button);
+      return button;
+    });
+
+    function show(next) {
+      index = (next + stages.length) % stages.length;
+      const stage = stages[index];
+      step.textContent = `Step ${index + 1} of ${stages.length}`;
+      title.textContent = stage.title;
+      body.textContent = stage.body;
+      code.textContent = stage.code;
+      dotButtons.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+        dot.setAttribute("aria-current", i === index ? "step" : "false");
+      });
+      if (name === "bug") {
+        container.querySelectorAll("[data-bug-cell]").forEach(cell => {
+          const n = Number(cell.dataset.bugCell);
+          cell.classList.toggle("is-buffer", index >= 2 && n < 4);
+          cell.classList.toggle("is-overflow", index === 3 && n >= 4);
+        });
+        container.querySelectorAll("[data-bug-slot]").forEach(slot => {
+          const n = Number(slot.dataset.bugSlot);
+          slot.classList.toggle("is-hot", index === 4 && (n === 70 || n === 71));
+        });
+      } else {
+        container.querySelectorAll("[data-write-node]").forEach(node => {
+          const n = Number(node.dataset.writeNode);
+          node.classList.toggle("active", n === index);
+          node.classList.toggle("done", n < index);
+        });
+        field("readout").innerHTML = stage.readout;
+      }
+    }
+    function stop() {
+      if (timer !== null) clearInterval(timer);
+      timer = null;
+      play.textContent = "Play sequence";
+      play.setAttribute("aria-pressed", "false");
+    }
+    play.addEventListener("click", () => {
+      if (timer !== null) { stop(); return; }
+      play.textContent = "Pause sequence";
+      play.setAttribute("aria-pressed", "true");
+      timer = setInterval(() => {
+        if (index === stages.length - 1) { stop(); return; }
+        show(index + 1);
+      }, 2800);
+    });
+    container.querySelector('[data-action="prev"]').addEventListener("click", () => { stop(); show(index - 1); });
+    container.querySelector('[data-action="next"]').addEventListener("click", () => { stop(); show(index + 1); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+    show(0);
+  }
+
+  initDemo("bug", bugStages);
+  initDemo("write", writeStages);
+})();
+</script>
+</body>
+</html>
